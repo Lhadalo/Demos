@@ -1,4 +1,4 @@
-package com.example.demoproject.screens
+package com.example.demoproject.core.presentation
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.demoproject.navigation.Destination
+import com.example.demoproject.core.navigation.Destination
 
 @Composable
 fun MainScreen(onDestinationClicked: (Destination) -> Unit) {
@@ -29,8 +29,12 @@ fun MainScreen(onDestinationClicked: (Destination) -> Unit) {
             onClick = { onDestinationClicked(Destination.ExpandCollapse) }
         )
         RowItem(
-            label = "Strike Through Screen",
+            label = "Strike Through Text",
             onClick = { onDestinationClicked(Destination.StrikeThroughAnim) }
+        )
+        RowItem(
+            label = "Circular Indicator",
+            onClick = { onDestinationClicked(Destination.CircularIndicator) }
         )
     }
 }

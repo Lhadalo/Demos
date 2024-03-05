@@ -1,4 +1,4 @@
-package com.example.demoproject.screens.expandcollapse
+package com.example.demoproject.expandcollapse
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
