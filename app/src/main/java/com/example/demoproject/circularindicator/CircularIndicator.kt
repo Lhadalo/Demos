@@ -22,9 +22,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.demoproject.core.extensions.formatDecimals
 import com.example.demoproject.core.extensions.percentageOf
 
@@ -32,9 +31,11 @@ import com.example.demoproject.core.extensions.percentageOf
 fun CircularIndicator(
     value: Float,
     maxValue: Float,
-    unit: String,
-    decimals: Int,
-    label: String,
+    valueDecimals: Int = 0,
+    unitLabel: String? = null,
+    unitLabelStyle: TextStyle = MaterialTheme.typography.bodyMedium,
+    bottomLabel: String? = null,
+    bottomLabelStyle: TextStyle = MaterialTheme.typography.labelLarge,
     strokeWidth: Float = 50f,
     backgroundIndicatorColor: Color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
     foregroundIndicatorColor: Color = MaterialTheme.colorScheme.primary
@@ -68,25 +69,27 @@ fun CircularIndicator(
                     )
                 }
         ) {
-            val formattedValue = remember(allowedValue) {
-                String.format(
-                    "%s %s",
-                    allowedValue.formatDecimals(decimals),
-                    unit
+            if (unitLabel != null) {
+                val formattedValue = remember(allowedValue) {
+                    String.format(
+                        "%s %s",
+                        allowedValue.formatDecimals(valueDecimals),
+                        unitLabel
+                    )
+                }
+                Text(
+                    text = formattedValue,
+                    style = unitLabelStyle
                 )
             }
+        }
+        if (bottomLabel != null) {
             Text(
-                text = formattedValue,
-                style = MaterialTheme.typography.bodySmall,
-                fontWeight = FontWeight.W900
+                text = bottomLabel.uppercase(),
+                style = bottomLabelStyle,
+                modifier = Modifier.padding(top = 16.dp)
             )
         }
-        Text(
-            text = label.uppercase(),
-            style = MaterialTheme.typography.labelLarge,
-            fontSize = 12.sp,
-            modifier = Modifier.padding(top = 16.dp)
-        )
     }
 }
 

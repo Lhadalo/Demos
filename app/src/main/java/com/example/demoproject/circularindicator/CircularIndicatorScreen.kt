@@ -20,9 +20,8 @@ import androidx.compose.ui.unit.dp
 fun CircularIndicatorScreen() {
     var value: Float by remember { mutableFloatStateOf(0f) }
     val maxValue: Float = 100f
-    val label: String = "Data left"
-    val unit: String = "GB"
-    val decimals: Int = 0
+    val bottomLabel: String = "Data left"
+    val unitLabel: String = "GB"
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -31,9 +30,8 @@ fun CircularIndicatorScreen() {
         CircularIndicator(
             value = value,
             maxValue = maxValue,
-            unit = unit,
-            decimals = decimals,
-            label = label
+            unitLabel = unitLabel,
+            bottomLabel = bottomLabel
         )
         Spacer(modifier = Modifier.height(16.dp))
         Slider(value = value, onValueChange = { value = it }, valueRange = 0f..maxValue)

@@ -76,5 +76,5 @@ private fun String.buildStrikethrough(
 ) = buildAnnotatedString {
     append(this@buildStrikethrough)
     val strikethroughStyle = style.copy(textDecoration = TextDecoration.LineThrough)
-    addStyle(strikethroughStyle, 0, strikeThroughLength)
+    addStyle(strikethroughStyle, start = 0, end = strikeThroughLength)
 }

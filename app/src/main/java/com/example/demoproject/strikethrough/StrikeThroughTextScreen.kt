@@ -5,7 +5,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 
 @Composable
 fun StrikeThroughTextScreen() {
@@ -56,13 +55,8 @@ private fun TodoItem(
             text = text,
             isStrikeThrough = checked,
             animateOnHide = true,
-            strikethroughStyle = SpanStyle(
-                color = Color.Black.copy(0.32f)
-            ),
-            textStyle = LocalTextStyle.current.copy(
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Medium
-            ),
+            strikethroughStyle = SpanStyle(color = Color.Black.copy(0.32f)),
+            textStyle = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
             modifier = Modifier.clickable(
                 indication = null,
                 interactionSource = MutableInteractionSource(),
