@@ -22,7 +22,9 @@ fun StrikeThroughTextScreen() {
     val tasks = listOf(
         "Grab a coffee",
         "Find a comfy spot",
-        "Write some code"
+        "Write some code",
+        "????????????",
+        "Profit"
     )
 
     Column {

@@ -26,7 +26,7 @@ fun AnimatedStrikethroughText(
     isStrikeThrough: Boolean,
     modifier: Modifier = Modifier,
     animateOnHide: Boolean = true,
-    spec: AnimationSpec<Int> = tween(text.length * 15, easing = FastOutSlowInEasing),
+    spec: AnimationSpec<Int> = tween(text.length * 10, easing = FastOutSlowInEasing),
     strikethroughStyle: SpanStyle = SpanStyle(),
     textStyle: TextStyle = LocalTextStyle.current
 ) {
@@ -56,7 +56,6 @@ fun AnimatedStrikethroughText(
                 textToDisplay =
                     text.buildStrikethrough(strikeThroughLength.value, strikethroughStyle)
             }
-
             isStrikeThrough && text.length != strikeThroughLength.value -> {
                 strikeThroughLength.snapTo(text.length)
             }
