@@ -41,6 +41,7 @@ fun ExpandCollapseScreen() {
     }
 }
 
+@Suppress("UNUSED_VARIABLE")
 @Composable
 private fun Header(
     isExpanded: Boolean,
