@@ -36,6 +36,10 @@ fun MainScreen(onDestinationClicked: (Destination) -> Unit) {
             label = "Circular Indicator",
             onClick = { onDestinationClicked(Destination.CircularIndicator) }
         )
+        RowItem(
+            label = "Swipe To Dismiss",
+            onClick = { onDestinationClicked(Destination.SwipeToDismiss) }
+        )
     }
 }
 
