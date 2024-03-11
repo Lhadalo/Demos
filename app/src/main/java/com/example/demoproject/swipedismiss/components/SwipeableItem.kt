@@ -1,89 +1,63 @@
 package com.example.demoproject.swipedismiss.components
 
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.material3.DismissDirection
-import androidx.compose.material3.DismissState
-import androidx.compose.material3.DismissValue
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.SwipeToDismiss
-import androidx.compose.material3.rememberDismissState
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SwipeableItem(
     modifier: Modifier = Modifier,
-    defaultConfig: DefaultConfig = DefaultConfig(),
-    swipeToEndConfig: SwipeConfig? = null,
-    swipeToStartConfig: SwipeConfig? = null,
-    content: @Composable RowScope.(DismissState) -> Unit,
+    defaultConfig: DefaultConfig,
+    swipeToEndConfig: SwipeConfig = SwipeConfig.Default,
+    swipeToStartConfig: SwipeConfig = SwipeConfig.Default,
+    content: @Composable RowScope.() -> Unit,
 ) {
-    var triggeredStartToEnd by remember { mutableStateOf(false) }
-    var triggeredEndToStart by remember { mutableStateOf(false) }
-    val dismissState = rememberDismissState(
+    val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
             when (value) {
-                DismissValue.DismissedToStart -> {
-                    triggeredEndToStart = true
-                    swipeToStartConfig?.removeItem ?: false
+                SwipeToDismissBoxValue.EndToStart -> {
+                    val removeItem = swipeToStartConfig.removeItem
+                    if (!removeItem) {
+                        swipeToStartConfig.onAction()
+                    }
+                    removeItem
                 }
 
-                DismissValue.DismissedToEnd -> {
-                    triggeredStartToEnd = true
-                    swipeToEndConfig?.removeItem ?: false
-                    false
+                SwipeToDismissBoxValue.StartToEnd -> {
+                    val removeItem = swipeToEndConfig.removeItem
+                    if (!removeItem) {
+                        swipeToEndConfig.onAction()
+                    }
+                    removeItem
                 }
 
-                else -> {
-                    triggeredEndToStart = false
-                    triggeredStartToEnd = false
-                    false
-                }
-            }
-        },
-        positionalThreshold = { 100.dp.toPx() }
-    )
-
-    if (swipeToEndConfig != null) {
-        LaunchedEffect(
-            dismissState.isDismissed(DismissDirection.StartToEnd),
-            dismissState.dismissDirection
-        ) {
-            if (triggeredStartToEnd) {
-                triggeredStartToEnd = false
-                swipeToEndConfig.onAction()
+                else -> false
             }
         }
-    }
+    )
 
-    if (swipeToStartConfig != null) {
-        LaunchedEffect(
-            dismissState.isDismissed(DismissDirection.EndToStart),
-            dismissState.dismissDirection
-        ) {
-            if (triggeredEndToStart) {
-                triggeredEndToStart = false
+    // Handle action if item is dismissed to edge
+    LaunchedEffect(key1 = dismissState.currentValue) {
+        if (swipeToEndConfig.removeItem) {
+            if (dismissState.currentValue == SwipeToDismissBoxValue.StartToEnd) {
+                swipeToEndConfig.onAction()
+            }
+        } else if (swipeToStartConfig.removeItem) {
+            if (dismissState.currentValue == SwipeToDismissBoxValue.EndToStart) {
                 swipeToStartConfig.onAction()
             }
         }
     }
 
-    val enabledDirections =
-        mutableSetOf<DismissDirection>().apply {
-            if (swipeToStartConfig != null) add(DismissDirection.EndToStart)
-            if (swipeToEndConfig != null) add(DismissDirection.StartToEnd)
-        }
-
-    SwipeToDismiss(
+    SwipeToDismissBox(
         state = dismissState,
-        background = {
+        backgroundContent = {
             DismissBackground(
                 dismissState,
                 defaultConfig = defaultConfig,
@@ -91,8 +65,11 @@ fun SwipeableItem(
                 dismissToStartConfig = swipeToStartConfig
             )
         },
-        dismissContent = { content(dismissState) },
-        directions = enabledDirections,
+        content = {
+            content()
+        },
+        enableDismissFromEndToStart = swipeToStartConfig.enabled,
+        enableDismissFromStartToEnd = swipeToEndConfig.enabled,
         modifier = modifier
     )
 }

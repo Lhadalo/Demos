@@ -7,66 +7,63 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.DismissDirection
-import androidx.compose.material3.DismissState
-import androidx.compose.material3.DismissValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.SwipeToDismissBoxState
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DismissBackground(
-    dismissState: DismissState,
+    dismissState: SwipeToDismissBoxState,
     defaultConfig: DefaultConfig,
-    dismissToEndConfig: SwipeConfig?,
-    dismissToStartConfig: SwipeConfig?
+    dismissToEndConfig: SwipeConfig,
+    dismissToStartConfig: SwipeConfig
 ) {
-    val direction = dismissState.dismissDirection ?: return
-    val alignment = remember {
+    val direction = dismissState.dismissDirection
+    val alignment = remember(direction) {
         when (direction) {
-            DismissDirection.StartToEnd -> Alignment.CenterStart
-            DismissDirection.EndToStart -> Alignment.CenterEnd
+            SwipeToDismissBoxValue.StartToEnd -> Alignment.CenterStart
+            SwipeToDismissBoxValue.EndToStart -> Alignment.CenterEnd
+            else -> Alignment.Center
         }
     }
 
-    val icon = remember {
+    val icon = remember(direction) {
         when (direction) {
-            DismissDirection.StartToEnd -> dismissToEndConfig?.iconVector
-            DismissDirection.EndToStart -> dismissToStartConfig?.iconVector
+            SwipeToDismissBoxValue.StartToEnd -> dismissToEndConfig.iconVector
+            SwipeToDismissBoxValue.EndToStart -> dismissToStartConfig.iconVector
+            else -> null
         }
     }
 
     val backgroundColor by animateColorAsState(
         when (dismissState.targetValue) {
-            DismissValue.Default -> defaultConfig.backgroundColor
-            DismissValue.DismissedToEnd -> dismissToEndConfig?.backgroundColor
-                ?: defaultConfig.backgroundColor
-
-            DismissValue.DismissedToStart -> dismissToStartConfig?.backgroundColor
-                ?: defaultConfig.backgroundColor
+            SwipeToDismissBoxValue.Settled -> defaultConfig.backgroundColor
+            SwipeToDismissBoxValue.StartToEnd -> dismissToEndConfig.backgroundColor
+            SwipeToDismissBoxValue.EndToStart -> dismissToStartConfig.backgroundColor
         },
         label = "Color State"
     )
 
     val iconTint by animateColorAsState(
         when (dismissState.targetValue) {
-            DismissValue.Default -> defaultConfig.iconTint
-            DismissValue.DismissedToEnd -> dismissToEndConfig?.iconTint ?: Color.Black
-            DismissValue.DismissedToStart -> dismissToStartConfig?.iconTint ?: Color.Black
+            SwipeToDismissBoxValue.StartToEnd -> dismissToEndConfig.iconTint
+            SwipeToDismissBoxValue.EndToStart -> dismissToStartConfig.iconTint
+            SwipeToDismissBoxValue.Settled -> defaultConfig.iconTint
         },
         label = "Color State"
     )
 
     val animatedScale by animateFloatAsState(
-        if (dismissState.targetValue == DismissValue.Default) 0.75f else 1f,
+        if (dismissState.targetValue == SwipeToDismissBoxValue.Settled) 1f else 1.25f,
         animationSpec = defaultConfig.iconAnimationSpec,
         label = "Icon Scale"
     )
@@ -75,7 +72,7 @@ fun DismissBackground(
         Modifier
             .fillMaxSize()
             .background(backgroundColor)
-            .padding(horizontal = 18.dp),
+            .padding(horizontal = 16.dp),
         contentAlignment = alignment
     ) {
         if (icon != null) {
@@ -84,7 +81,7 @@ fun DismissBackground(
                 contentDescription = "Localized description",
                 tint = iconTint,
                 modifier = Modifier
-                    .size(28.dp)
+                    .size(24.dp)
                     .scale(if (defaultConfig.animateIcons) animatedScale else 1f)
             )
         }
