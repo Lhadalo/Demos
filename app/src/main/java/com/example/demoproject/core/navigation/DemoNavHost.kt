@@ -7,6 +7,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.demoproject.circularindicator.CircularIndicatorScreen
 import com.example.demoproject.core.presentation.MainScreen
 import com.example.demoproject.expandcollapse.ExpandCollapseScreen
+import com.example.demoproject.fadingedge.FadingEdgeScreen
 import com.example.demoproject.strikethrough.StrikeThroughTextScreen
 import com.example.demoproject.swipedismiss.SwipeToDismissScreen
 
@@ -15,13 +16,14 @@ enum class Destination(val route: String) {
     StrikeThroughAnim("strike_through"),
     CircularIndicator("circular_indicator"),
     SwipeToDismiss("swipe_dismiss"),
+    FadingEdge("fading_edge"),
 }
 
 @Composable
 fun DemoNavHost() {
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = "main") {
+    NavHost(navController = navController, startDestination = Destination.FadingEdge.route) {
 
         composable("main") {
             MainScreen(onDestinationClicked = { destination ->
@@ -31,6 +33,7 @@ fun DemoNavHost() {
                         Destination.StrikeThroughAnim -> navigate(Destination.StrikeThroughAnim.route)
                         Destination.CircularIndicator -> navigate(Destination.CircularIndicator.route)
                         Destination.SwipeToDismiss -> navigate(Destination.SwipeToDismiss.route)
+                        Destination.FadingEdge -> navigate(Destination.FadingEdge.route)
                     }
                 }
             })
@@ -50,6 +53,10 @@ fun DemoNavHost() {
 
         composable(Destination.SwipeToDismiss.route) {
             SwipeToDismissScreen()
+        }
+
+        composable(Destination.FadingEdge.route) {
+            FadingEdgeScreen()
         }
     }
 

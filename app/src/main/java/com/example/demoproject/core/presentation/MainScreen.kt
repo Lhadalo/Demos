@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +41,10 @@ fun MainScreen(onDestinationClicked: (Destination) -> Unit) {
             label = "Swipe To Dismiss",
             onClick = { onDestinationClicked(Destination.SwipeToDismiss) }
         )
+        RowItem(
+            label = "Fading Edge",
+            onClick = { onDestinationClicked(Destination.FadingEdge) }
+        )
     }
 }
 
@@ -56,6 +61,6 @@ private fun RowItem(
             .padding(16.dp)
     ) {
         Text(text = label, style = MaterialTheme.typography.titleMedium)
-        Icon(imageVector = Icons.Default.KeyboardArrowRight, contentDescription = "Navigation")
+        Icon(imageVector = Icons.AutoMirrored.Default.KeyboardArrowRight, contentDescription = "Navigation")
     }
 }
