@@ -45,6 +45,10 @@ fun MainScreen(onDestinationClicked: (Destination) -> Unit) {
             label = "Fading Edge",
             onClick = { onDestinationClicked(Destination.FadingEdge) }
         )
+        RowItem(
+            label = "Card UI",
+            onClick = { onDestinationClicked(Destination.CardUI) }
+        )
     }
 }
 

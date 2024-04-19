@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.demoproject.cardui.CardUIScreen
 import com.example.demoproject.circularindicator.CircularIndicatorScreen
 import com.example.demoproject.core.presentation.MainScreen
 import com.example.demoproject.expandcollapse.ExpandCollapseScreen
@@ -17,13 +18,14 @@ enum class Destination(val route: String) {
     CircularIndicator("circular_indicator"),
     SwipeToDismiss("swipe_dismiss"),
     FadingEdge("fading_edge"),
+    CardUI("card_ui"),
 }
 
 @Composable
 fun DemoNavHost() {
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = Destination.FadingEdge.route) {
+    NavHost(navController = navController, startDestination = "main") {
 
         composable("main") {
             MainScreen(onDestinationClicked = { destination ->
@@ -34,6 +36,7 @@ fun DemoNavHost() {
                         Destination.CircularIndicator -> navigate(Destination.CircularIndicator.route)
                         Destination.SwipeToDismiss -> navigate(Destination.SwipeToDismiss.route)
                         Destination.FadingEdge -> navigate(Destination.FadingEdge.route)
+                        Destination.CardUI -> navigate(Destination.CardUI.route)
                     }
                 }
             })
@@ -57,6 +60,10 @@ fun DemoNavHost() {
 
         composable(Destination.FadingEdge.route) {
             FadingEdgeScreen()
+        }
+
+        composable(Destination.CardUI.route) {
+            CardUIScreen()
         }
     }
 
