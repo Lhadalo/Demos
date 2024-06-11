@@ -49,6 +49,14 @@ fun MainScreen(onDestinationClicked: (Destination) -> Unit) {
             label = "Card UI",
             onClick = { onDestinationClicked(Destination.CardUI) }
         )
+        RowItem(
+            label = "Shared Transition",
+            onClick = { onDestinationClicked(Destination.SharedTransition) }
+        )
+        RowItem(
+            label = "Animated Dialog",
+            onClick = { onDestinationClicked(Destination.AnimatedDialog) }
+        )
     }
 }
 

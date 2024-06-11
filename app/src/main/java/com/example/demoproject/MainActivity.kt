@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.example.demoproject.core.navigation.DemoNavHost
+import com.example.demoproject.sharedtransition.SharedTransitionScreen
 import com.example.demoproject.ui.theme.DemoProjectTheme
 
 class MainActivity : ComponentActivity() {
