@@ -1,9 +1,8 @@
 package com.example.demoproject.animateddialog
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -13,7 +12,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,11 +26,7 @@ import androidx.compose.ui.unit.dp
 fun AnimatedDialogScreen() {
     var isShowingDialog by remember { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    Box(contentAlignment = Alignment.Center) {
         Button(onClick = { isShowingDialog = true }) {
             Text(text = "Open Dialog")
         }
@@ -48,7 +42,6 @@ fun AnimatedDialogScreen() {
                     Column(Modifier.padding(16.dp)) {
                         Text(
                             text = "\uD83D\uDE3A Cat Alert Dialog \uD83D\uDE3A",
-                            color = MaterialTheme.colorScheme.contentColorFor(MaterialTheme.colorScheme.surface),
                             style = MaterialTheme.typography.titleLarge
                         )
 
@@ -56,7 +49,6 @@ fun AnimatedDialogScreen() {
 
                         Text(
                             text = "Please show your appreciation for all cats by pressing the button.",
-                            color = MaterialTheme.colorScheme.contentColorFor(MaterialTheme.colorScheme.surface),
                             style = MaterialTheme.typography.bodyLarge
                         )
 
