@@ -1,15 +1,15 @@
 [versions]
 # Libraries
-activityCompose = "1.8.2"
-composeBom = "2024.05.00"
-coreKtx = "1.12.0"
-lifecycleRuntimeKtx = "2.7.0"
+activityCompose = "1.9.0"
+composeBom = "2024.06.00"
+coreKtx = "1.13.1"
+lifecycleRuntimeKtx = "2.8.2"
 
-navigationCompose = "2.8.0-beta03"
 kotlinSerialization = "1.6.3"
 
 # Libraries – Alpha/Beta
 customUi = "1.7.0-beta03" #  Custom version for SharedTransisionLayout
+navigationCompose = "2.8.0-beta03" # New navigation with data classes
 
 # Plugins
 agp = "8.4.2"
