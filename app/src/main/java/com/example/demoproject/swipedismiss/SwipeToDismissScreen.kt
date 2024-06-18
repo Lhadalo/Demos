@@ -60,7 +60,7 @@ fun SwipeToDismissScreen() {
                         emails[index] = newEmail
                     }
                 ),
-                modifier = Modifier.animateItemPlacement()
+                modifier = Modifier.animateItem()
             ) {
                 ListItem(title = email.subject, subtitle = email.text)
             }
