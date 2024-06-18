@@ -10,52 +10,57 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.demoproject.core.navigation.Destination
+import com.example.demoproject.core.navigation.Screen
 
 @Composable
-fun MainScreen(onDestinationClicked: (Destination) -> Unit) {
+fun MainScreen(
+    onNavigationEvent: (Screen) -> Unit
+) {
     Column(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
     ) {
         RowItem(
             label = "Expand Collapse",
-            onClick = { onDestinationClicked(Destination.ExpandCollapse) }
+            onClick = { onNavigationEvent(Screen.ExpandCollapse) }
         )
         RowItem(
             label = "Strike Through Text",
-            onClick = { onDestinationClicked(Destination.StrikeThroughAnim) }
+            onClick = { onNavigationEvent(Screen.StrikeThrough) }
         )
         RowItem(
             label = "Circular Indicator",
-            onClick = { onDestinationClicked(Destination.CircularIndicator) }
+            onClick = { onNavigationEvent(Screen.CircularIndicator) }
         )
         RowItem(
             label = "Swipe To Dismiss",
-            onClick = { onDestinationClicked(Destination.SwipeToDismiss) }
+            onClick = { onNavigationEvent(Screen.SwipeToDismiss) }
         )
         RowItem(
             label = "Fading Edge",
-            onClick = { onDestinationClicked(Destination.FadingEdge) }
+            onClick = { onNavigationEvent(Screen.FadingEdge) }
         )
         RowItem(
             label = "Card UI",
-            onClick = { onDestinationClicked(Destination.CardUI) }
+            onClick = { onNavigationEvent(Screen.CardUI) }
         )
         RowItem(
             label = "Shared Transition",
-            onClick = { onDestinationClicked(Destination.SharedTransition) }
+            onClick = { onNavigationEvent(Screen.SharedTransition) }
         )
         RowItem(
             label = "Animated Dialog",
-            onClick = { onDestinationClicked(Destination.AnimatedDialog) }
+            onClick = { onNavigationEvent(Screen.AnimatedDialog) }
+        )
+        RowItem(
+            label = "Pass Data",
+            onClick = { onNavigationEvent(Screen.PassData("123456")) }
         )
     }
 }
@@ -73,6 +78,9 @@ private fun RowItem(
             .padding(16.dp)
     ) {
         Text(text = label, style = MaterialTheme.typography.titleMedium)
-        Icon(imageVector = Icons.AutoMirrored.Default.KeyboardArrowRight, contentDescription = "Navigation")
+        Icon(
+            imageVector = Icons.AutoMirrored.Default.KeyboardArrowRight,
+            contentDescription = "Navigation"
+        )
     }
 }

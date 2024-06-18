@@ -10,6 +10,8 @@ val Purple40 = Color(0xFF6650a4)
 val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
 
+val TelenorPrimary = Color(0xFF2028CD)
+
 val primary = Color(0xff7AC5C1);
 val primaryLighter = Color(0xffE6F9FF);
 val white = Color(0xffffffff);

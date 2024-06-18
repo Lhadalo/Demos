@@ -1,0 +1,35 @@
+package com.example.demoproject.core.navigation
+
+import kotlinx.serialization.Serializable
+
+sealed interface Screen {
+    @Serializable
+    data object Main : Screen
+
+    @Serializable
+    data object ExpandCollapse : Screen
+
+    @Serializable
+    data object StrikeThrough : Screen
+
+    @Serializable
+    data object CircularIndicator : Screen
+
+    @Serializable
+    data object SwipeToDismiss : Screen
+
+    @Serializable
+    data object FadingEdge : Screen
+
+    @Serializable
+    data object CardUI : Screen
+
+    @Serializable
+    data object SharedTransition : Screen
+
+    @Serializable
+    data object AnimatedDialog : Screen
+
+    @Serializable
+    data class PassData(val phoneId: String) : Screen
+}

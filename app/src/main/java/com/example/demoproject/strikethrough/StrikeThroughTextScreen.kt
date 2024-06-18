@@ -61,7 +61,7 @@ private fun TodoItem(
             textStyle = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
             modifier = Modifier.clickable(
                 indication = null,
-                interactionSource = MutableInteractionSource(),
+                interactionSource = null,
                 onClick = { onCheckedChange(!checked) }
             )
         )

@@ -1,9 +1,15 @@
 package com.example.demoproject.core.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.example.demoproject.animateddialog.AnimatedDialogScreen
 import com.example.demoproject.cardui.CardUIScreen
 import com.example.demoproject.circularindicator.CircularIndicatorScreen
@@ -14,71 +20,57 @@ import com.example.demoproject.sharedtransition.SharedTransitionScreen
 import com.example.demoproject.strikethrough.StrikeThroughTextScreen
 import com.example.demoproject.swipedismiss.SwipeToDismissScreen
 
-enum class Destination(val route: String) {
-    ExpandCollapse("expand_collapse"),
-    StrikeThroughAnim("strike_through"),
-    CircularIndicator("circular_indicator"),
-    SwipeToDismiss("swipe_dismiss"),
-    FadingEdge("fading_edge"),
-    CardUI("card_ui"),
-    SharedTransition("shared_transition"),
-    AnimatedDialog("animated_dialog"),
-}
 
 @Composable
 fun DemoNavHost() {
     val navController = rememberNavController()
-
-    NavHost(navController = navController, startDestination = "main") {
-
-        composable("main") {
-            MainScreen(onDestinationClicked = { destination ->
-                with(navController) {
-                    when (destination) {
-                        Destination.ExpandCollapse -> navigate(Destination.ExpandCollapse.route)
-                        Destination.StrikeThroughAnim -> navigate(Destination.StrikeThroughAnim.route)
-                        Destination.CircularIndicator -> navigate(Destination.CircularIndicator.route)
-                        Destination.SwipeToDismiss -> navigate(Destination.SwipeToDismiss.route)
-                        Destination.FadingEdge -> navigate(Destination.FadingEdge.route)
-                        Destination.CardUI -> navigate(Destination.CardUI.route)
-                        Destination.SharedTransition -> navigate(Destination.SharedTransition.route)
-                        Destination.AnimatedDialog -> navigate(Destination.AnimatedDialog.route)
-                    }
+    NavHost(navController = navController, startDestination = Screen.Main) {
+        composable<Screen.Main> {
+            MainScreen(
+                onNavigationEvent = { screen ->
+                    navController.navigate(screen)
                 }
-            })
+            )
         }
 
-        composable(Destination.ExpandCollapse.route) {
+        composable<Screen.ExpandCollapse> {
             ExpandCollapseScreen()
         }
 
-        composable(Destination.StrikeThroughAnim.route) {
+        composable<Screen.StrikeThrough> {
             StrikeThroughTextScreen()
         }
 
-        composable(Destination.CircularIndicator.route) {
+        composable<Screen.CircularIndicator> {
             CircularIndicatorScreen()
         }
 
-        composable(Destination.SwipeToDismiss.route) {
+        composable<Screen.SwipeToDismiss> {
             SwipeToDismissScreen()
         }
 
-        composable(Destination.FadingEdge.route) {
+        composable<Screen.FadingEdge> {
             FadingEdgeScreen()
         }
 
-        composable(Destination.CardUI.route) {
+        composable<Screen.CardUI> {
             CardUIScreen()
         }
 
-        composable(Destination.SharedTransition.route) {
+        composable<Screen.SharedTransition> {
             SharedTransitionScreen()
         }
 
-        composable(Destination.AnimatedDialog.route) {
+        composable<Screen.AnimatedDialog> {
             AnimatedDialogScreen()
         }
-    }
 
+        composable<Screen.PassData> { backStackEntry ->
+            val screen = backStackEntry.toRoute<Screen.PassData>()
+            val passedData = screen.phoneId
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(text = "Passed data: $passedData")
+            }
+        }
+    }
 }
