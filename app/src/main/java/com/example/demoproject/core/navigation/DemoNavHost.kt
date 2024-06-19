@@ -1,6 +1,7 @@
 package com.example.demoproject.core.navigation
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -10,10 +11,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.demoproject.MainScreen
 import com.example.demoproject.animateddialog.AnimatedDialogScreen
 import com.example.demoproject.cardui.CardUIScreen
 import com.example.demoproject.circularindicator.CircularIndicatorScreen
-import com.example.demoproject.core.presentation.MainScreen
 import com.example.demoproject.expandcollapse.ExpandCollapseScreen
 import com.example.demoproject.fadingedge.FadingEdgeScreen
 import com.example.demoproject.sharedtransition.SharedTransitionScreen
@@ -63,14 +64,6 @@ fun DemoNavHost() {
 
         composable<Screen.AnimatedDialog> {
             AnimatedDialogScreen()
-        }
-
-        composable<Screen.PassData> { backStackEntry ->
-            val screen = backStackEntry.toRoute<Screen.PassData>()
-            val passedData = screen.phoneId
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(text = "Passed data: $passedData")
-            }
         }
     }
 }

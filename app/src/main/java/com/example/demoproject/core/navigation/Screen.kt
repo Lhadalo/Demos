@@ -31,5 +31,5 @@ sealed interface Screen {
     data object AnimatedDialog : Screen
 
     @Serializable
-    data class PassData(val phoneId: String) : Screen
+    data class PassData(val phoneId: String, val message: String?) : Screen
 }

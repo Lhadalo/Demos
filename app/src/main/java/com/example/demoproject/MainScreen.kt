@@ -1,4 +1,4 @@
-package com.example.demoproject.core.presentation
+package com.example.demoproject
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.demoproject.core.navigation.Screen
 
@@ -27,40 +28,36 @@ fun MainScreen(
             .verticalScroll(rememberScrollState())
     ) {
         RowItem(
-            label = "Expand Collapse",
+            label = stringResource(R.string.main_expand_collapse),
             onClick = { onNavigationEvent(Screen.ExpandCollapse) }
         )
         RowItem(
-            label = "Strike Through Text",
+            label = stringResource(R.string.main_strike_through),
             onClick = { onNavigationEvent(Screen.StrikeThrough) }
         )
         RowItem(
-            label = "Circular Indicator",
+            label = stringResource(R.string.main_circular_indicator),
             onClick = { onNavigationEvent(Screen.CircularIndicator) }
         )
         RowItem(
-            label = "Swipe To Dismiss",
+            label = stringResource(R.string.main_swipe_to_dismiss),
             onClick = { onNavigationEvent(Screen.SwipeToDismiss) }
         )
         RowItem(
-            label = "Fading Edge",
+            label = stringResource(R.string.main_fading_edge),
             onClick = { onNavigationEvent(Screen.FadingEdge) }
         )
         RowItem(
-            label = "Card UI",
+            label = stringResource(R.string.main_card_ui),
             onClick = { onNavigationEvent(Screen.CardUI) }
         )
         RowItem(
-            label = "Shared Transition",
+            label = stringResource(R.string.main_shared_transition),
             onClick = { onNavigationEvent(Screen.SharedTransition) }
         )
         RowItem(
-            label = "Animated Dialog",
+            label = stringResource(R.string.main_animated_dialog),
             onClick = { onNavigationEvent(Screen.AnimatedDialog) }
-        )
-        RowItem(
-            label = "Pass Data",
-            onClick = { onNavigationEvent(Screen.PassData("123456")) }
         )
     }
 }

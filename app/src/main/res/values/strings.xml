@@ -4,4 +4,13 @@
     <string name="card_card_holder">card holder</string>
     <string name="card_expires">expires</string>
     <string name="card_cvv">cvv</string>
+
+    <string name="main_expand_collapse">Expand Collapse</string>
+    <string name="main_strike_through">Strike Through Text</string>
+    <string name="main_circular_indicator">Circular Indicator</string>
+    <string name="main_swipe_to_dismiss">Swipe To Dismiss</string>
+    <string name="main_fading_edge">Fading Edge</string>
+    <string name="main_card_ui">Card UI</string>
+    <string name="main_shared_transition">Shared Transition</string>
+    <string name="main_animated_dialog">Animated Dialog</string>
 </resources>
