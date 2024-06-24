@@ -17,7 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.example.demoproject.core.navigation.Screen
+import com.example.demoproject.presentation.navigation.Screen
 
 @Composable
 fun MainScreen(
@@ -58,6 +58,10 @@ fun MainScreen(
         RowItem(
             label = stringResource(R.string.main_animated_dialog),
             onClick = { onNavigationEvent(Screen.AnimatedDialog) }
+        )
+        RowItem(
+            label = stringResource(R.string.main_animated_arrow),
+            onClick = { onNavigationEvent(Screen.AnimatedArrow) }
         )
     }
 }
