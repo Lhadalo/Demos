@@ -18,7 +18,14 @@ import com.example.demoproject.presentation.screens.swipedismiss.SwipeToDismissS
 @Composable
 fun DemoNavHost() {
     val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = Screen.Main) {
+    NavHost(
+        navController = navController,
+        startDestination = Screen.Main,
+        enterTransition = { slideEnterTransition() },
+        exitTransition = { slideExitTransition() },
+        popEnterTransition = { slidePopEnterTransition() },
+        popExitTransition = { slidePopExitTransition() }
+    ) {
         composable<Screen.Main> {
             MainScreen(
                 onNavigationEvent = { screen ->
