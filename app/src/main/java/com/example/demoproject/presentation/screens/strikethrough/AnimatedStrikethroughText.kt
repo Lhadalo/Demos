@@ -2,6 +2,7 @@ package com.example.demoproject.presentation.screens.strikethrough
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.tween
@@ -30,8 +31,8 @@ fun AnimatedStrikethroughText(
     strikethroughStyle: SpanStyle = SpanStyle(),
     textStyle: TextStyle = LocalTextStyle.current
 ) {
-    var textToDisplay by remember { mutableStateOf(AnnotatedString(text)) }
-    val strikeThroughLength = remember {
+    var textToDisplay: AnnotatedString by remember { mutableStateOf(AnnotatedString(text)) }
+    val strikeThroughLength: Animatable<Int, AnimationVector1D> = remember {
         Animatable(initialValue = 0, typeConverter = Int.VectorConverter)
     }
 

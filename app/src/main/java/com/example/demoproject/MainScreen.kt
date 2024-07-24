@@ -27,6 +27,12 @@ fun MainScreen(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
     ) {
+        Text(
+            text = stringResource(R.string.main_header),
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.padding(16.dp)
+        )
+
         RowItem(
             label = stringResource(R.string.main_expand_collapse),
             onClick = { onNavigationEvent(Screen.ExpandCollapse) }

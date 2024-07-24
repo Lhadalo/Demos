@@ -14,4 +14,5 @@
     <string name="main_shared_transition">Shared Transition</string>
     <string name="main_animated_dialog">Animated Dialog</string>
     <string name="main_animated_arrow">Animated Arrow</string>
+    <string name="main_header">Demos</string>
 </resources>
