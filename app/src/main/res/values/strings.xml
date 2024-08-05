@@ -15,4 +15,5 @@
     <string name="main_animated_dialog">Animated Dialog</string>
     <string name="main_animated_arrow">Animated Arrow</string>
     <string name="main_header">Demos</string>
+    <string name="main_title">Demos</string>
 </resources>

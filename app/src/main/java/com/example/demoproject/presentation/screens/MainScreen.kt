@@ -1,4 +1,4 @@
-package com.example.demoproject
+package com.example.demoproject.presentation.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -10,6 +10,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,22 +18,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import com.example.demoproject.R
 import com.example.demoproject.presentation.navigation.Screen
 
 @Composable
-fun MainScreen(
-    onNavigationEvent: (Screen) -> Unit
-) {
+fun MainScreen(onNavigationEvent: (Screen) -> Unit) {
     Column(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
     ) {
-        Text(
-            text = stringResource(R.string.main_header),
-            style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.padding(16.dp)
-        )
-
         RowItem(
             label = stringResource(R.string.main_expand_collapse),
             onClick = { onNavigationEvent(Screen.ExpandCollapse) }
@@ -50,10 +45,6 @@ fun MainScreen(
             onClick = { onNavigationEvent(Screen.SwipeToDismiss) }
         )
         RowItem(
-            label = stringResource(R.string.main_fading_edge),
-            onClick = { onNavigationEvent(Screen.FadingEdge) }
-        )
-        RowItem(
             label = stringResource(R.string.main_card_ui),
             onClick = { onNavigationEvent(Screen.CardUI) }
         )
@@ -68,6 +59,10 @@ fun MainScreen(
         RowItem(
             label = stringResource(R.string.main_animated_arrow),
             onClick = { onNavigationEvent(Screen.AnimatedArrow) }
+        )
+        RowItem(
+            label = stringResource(R.string.main_fading_edge),
+            onClick = { onNavigationEvent(Screen.FadingEdge) }
         )
     }
 }

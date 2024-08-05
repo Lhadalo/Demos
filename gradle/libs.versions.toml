@@ -3,17 +3,18 @@
 activityCompose = "1.9.0"
 composeBom = "2024.06.00"
 coreKtx = "1.13.1"
-lifecycleRuntimeKtx = "2.8.2"
+lifecycleRuntimeKtx = "2.8.3"
 
 kotlinSerialization = "1.6.3"
 
 # Libraries – Alpha/Beta
-customUi = "1.7.0-beta03" #  Custom version for SharedTransisionLayout
-navigationCompose = "2.8.0-beta03" # New navigation with data classes
+customUi = "1.7.0-beta05" #  Custom version for SharedTransisionLayout
+navigationCompose = "2.8.0-beta05" # New navigation with data classes
 
 # Plugins
 agp = "8.4.2"
 kotlin = "2.0.0"
+uiTooling = "1.6.8"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
@@ -32,6 +33,7 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 androidx-ui = { module = "androidx.compose.ui:ui", version.ref = "customUi" }
 androidx-animation-core = { module = "androidx.compose.animation:animation-core", version.ref = "customUi" }
 androidx-animation = { module = "androidx.compose.animation:animation", version.ref = "customUi" }
+androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling", version.ref = "uiTooling" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp"}

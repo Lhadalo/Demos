@@ -79,9 +79,7 @@ fun SharedTransitionScreen() {
                     ) {
                         items(exampleRecipes) { recipe ->
                             Box(modifier = Modifier) {
-                                val foreground = remember {
-                                    getForegroundContrastColor(recipe.bgColor)
-                                }
+                                val foreground = remember { getForegroundContrastColor(recipe.bgColor) }
                                 Box(
                                     modifier = Modifier
                                         .padding(16.dp)
