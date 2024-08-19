@@ -10,17 +10,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import com.example.demoproject.R
 import com.example.demoproject.presentation.navigation.Screen
+import com.example.demoproject.presentation.theme.spacing
 
 @Composable
 fun MainScreen(onNavigationEvent: (Screen) -> Unit) {
@@ -77,7 +75,7 @@ private fun RowItem(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() }
-            .padding(16.dp)
+            .padding(MaterialTheme.spacing.default)
     ) {
         Text(text = label, style = MaterialTheme.typography.titleMedium)
         Icon(

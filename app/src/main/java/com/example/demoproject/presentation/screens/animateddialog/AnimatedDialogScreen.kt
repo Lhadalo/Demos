@@ -20,7 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import com.example.demoproject.presentation.theme.spacing
 
 @Composable
 fun AnimatedDialogScreen() {
@@ -36,23 +36,23 @@ fun AnimatedDialogScreen() {
                 onDismiss = { isShowingDialog = false }
             ) { triggerDismiss ->
                 Surface(
-                    shape = RoundedCornerShape(24.dp),
+                    shape = RoundedCornerShape(MaterialTheme.spacing.mediumLarge),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Column(Modifier.padding(16.dp)) {
+                    Column(Modifier.padding(MaterialTheme.spacing.default)) {
                         Text(
                             text = "\uD83D\uDE3A Cat Alert Dialog \uD83D\uDE3A",
                             style = MaterialTheme.typography.titleLarge
                         )
 
-                        Spacer(Modifier.height(8.dp))
+                        Spacer(Modifier.height(MaterialTheme.spacing.small))
 
                         Text(
                             text = "Please show your appreciation for all cats by pressing the button.",
                             style = MaterialTheme.typography.bodyLarge
                         )
 
-                        Spacer(Modifier.height(16.dp))
+                        Spacer(Modifier.height(MaterialTheme.spacing.default))
 
                         TextButton(
                             onClick = { triggerDismiss() },

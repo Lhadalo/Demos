@@ -1,7 +1,6 @@
 package com.example.demoproject.presentation.screens.swipedismiss
 
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,14 +22,13 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.demoproject.presentation.screens.swipedismiss.components.DefaultConfig
 import com.example.demoproject.presentation.screens.swipedismiss.components.SwipeConfig
 import com.example.demoproject.presentation.screens.swipedismiss.components.SwipeableItem
 import com.example.demoproject.presentation.screens.swipedismiss.model.Email
+import com.example.demoproject.presentation.theme.spacing
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SwipeToDismissScreen() {
     val emails = remember { mutableStateListOf(*Email.sampleEmails) }
@@ -76,7 +74,7 @@ private fun ListItem(title: String, subtitle: String) {
     ) {
         Row(
             modifier = Modifier
-                .padding(16.dp)
+                .padding(MaterialTheme.spacing.default)
                 .fillMaxWidth()
         ) {
             Column(modifier = Modifier.weight(1f)) {

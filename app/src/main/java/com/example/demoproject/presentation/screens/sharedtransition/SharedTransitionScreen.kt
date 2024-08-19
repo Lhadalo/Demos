@@ -44,6 +44,7 @@ import com.example.demoproject.presentation.screens.sharedtransition.model.Recip
 import com.example.demoproject.presentation.screens.sharedtransition.model.exampleRecipes
 import com.example.demoproject.presentation.screens.sharedtransition.utils.AnimatedImageWrapper
 import com.example.demoproject.presentation.screens.sharedtransition.utils.getForegroundContrastColor
+import com.example.demoproject.presentation.theme.spacing
 import com.example.demoproject.presentation.theme.sugar
 import com.example.demoproject.presentation.theme.yellow
 
@@ -75,14 +76,15 @@ fun SharedTransitionScreen() {
                 State.List -> {
                     LazyColumn(
                         state = listState,
-                        contentPadding = PaddingValues(vertical = 16.dp)
+                        contentPadding = PaddingValues(vertical = MaterialTheme.spacing.default)
                     ) {
                         items(exampleRecipes) { recipe ->
                             Box(modifier = Modifier) {
-                                val foreground = remember { getForegroundContrastColor(recipe.bgColor) }
+                                val foreground =
+                                    remember { getForegroundContrastColor(recipe.bgColor) }
                                 Box(
                                     modifier = Modifier
-                                        .padding(16.dp)
+                                        .padding(MaterialTheme.spacing.default)
                                         .fillMaxWidth()
                                         .height(300.dp)
                                         .background(
@@ -98,8 +100,8 @@ fun SharedTransitionScreen() {
                                     Column(
                                         Modifier
                                             .fillMaxHeight()
-                                            .padding(16.dp)
-                                            .padding(bottom = 16.dp)
+                                            .padding(MaterialTheme.spacing.default)
+                                            .padding(bottom = MaterialTheme.spacing.default)
                                             .fillMaxWidth(),
                                         verticalArrangement = Arrangement.Bottom
                                     ) {
@@ -122,7 +124,7 @@ fun SharedTransitionScreen() {
                                             maxLines = 5,
                                             overflow = TextOverflow.Ellipsis,
                                             modifier = Modifier
-                                                .padding(top = 8.dp)
+                                                .padding(top = MaterialTheme.spacing.small)
                                                 .sharedElement(
                                                     rememberSharedContentState(
                                                         key = "item-description${recipe.id}"
@@ -137,7 +139,7 @@ fun SharedTransitionScreen() {
                                         .align(Alignment.TopEnd)
                                         .fillMaxWidth(0.45f)
                                         .aspectRatio(1f)
-                                        .padding(bottom = 16.dp)
+                                        .padding(bottom = MaterialTheme.spacing.default)
                                 ) {
                                     Box(modifier = Modifier) {
                                         Image(
@@ -198,7 +200,7 @@ fun SharedTransitionScreen() {
                                             contentDescription = recipe.title,
                                             modifier = Modifier
                                                 .aspectRatio(1f)
-                                                .padding(16.dp)
+                                                .padding(MaterialTheme.spacing.default)
                                                 .background(Color.Transparent, CircleShape)
                                                 .sharedElement(
                                                     rememberSharedContentState(key = "item-image${recipe.id}"),
@@ -215,8 +217,8 @@ fun SharedTransitionScreen() {
                                     text = recipe.title,
                                     style = MaterialTheme.typography.titleLarge,
                                     modifier = Modifier
-                                        .padding(top = 16.dp)
-                                        .padding(horizontal = 16.dp)
+                                        .padding(top = MaterialTheme.spacing.default)
+                                        .padding(horizontal = MaterialTheme.spacing.default)
                                         .sharedElement(
                                             rememberSharedContentState(key = "item-title${recipe.id}"),
                                             this@AnimatedContent,
@@ -227,7 +229,9 @@ fun SharedTransitionScreen() {
                                     style = MaterialTheme.typography.bodyLarge,
                                     modifier = Modifier
                                         .padding(
-                                            top = 8.dp, start = 16.dp, end = 32.dp
+                                            top = MaterialTheme.spacing.small,
+                                            start = MaterialTheme.spacing.default,
+                                            end = MaterialTheme.spacing.large
                                         )
                                         .sharedElement(
                                             rememberSharedContentState(key = "item-description${recipe.id}"),
@@ -242,87 +246,3 @@ fun SharedTransitionScreen() {
         }
     }
 }
-
-//@OptIn(ExperimentalSharedTransitionApi::class)
-//@Composable
-//fun SharedTransitionScope.DetailsLayout(
-//    recipe: Recipe,
-//    visibilityScope: AnimatedVisibilityScope) {
-//    Box(
-//        modifier = Modifier
-//            .fillMaxSize()
-//            .background(if (recipe.bgColor == sugar) yellow else sugar)
-//    ) {
-//        LazyColumn(modifier = Modifier.fillMaxSize()) {
-//            item {
-//                Box(
-//                    modifier = Modifier
-//                        .background(
-//                            recipe.bgColor,
-//                            RoundedCornerShape(
-//                                bottomStart = 35.dp,
-//                                bottomEnd = 35.dp
-//                            )
-//                        )
-//                        .height(360.dp)
-//                        .fillMaxWidth()
-//                        .clip(
-//                            RoundedCornerShape(
-//                                bottomStart = 35.dp,
-//                                bottomEnd = 35.dp
-//                            )
-//                        )
-//                        .clickable {
-//                            state = Screen.List
-//                        }
-//                ) {
-//                    Box(
-//                        modifier = Modifier
-//                            .aspectRatio(1f)
-//                            .align(Alignment.Center)
-//                    ) {
-//                        Image(
-//                            painter = painterResource(id = recipe.image),
-//                            contentDescription = recipe.title,
-//                            modifier = Modifier
-//                                .aspectRatio(1f)
-//                                .padding(16.dp)
-//                                .background(Color.Transparent, CircleShape)
-//                                .sharedElement(
-//                                    rememberSharedContentState(key = "item-image${recipe.id}"),
-//                                    visibilityScope
-//                                )
-//                                .fillMaxWidth()
-//                        )
-//                    }
-//                }
-//            }
-//
-//            item {
-//                Text(
-//                    text = recipe.title,
-//                    style = MaterialTheme.typography.titleLarge,
-//                    modifier = Modifier
-//                        .padding(top = 16.dp)
-//                        .padding(horizontal = 16.dp)
-//                        .sharedElement(
-//                            rememberSharedContentState(key = "item-title${recipe.id}"),
-//                            visibilityScope
-//                        )
-//                )
-//                Text(
-//                    text = recipe.description,
-//                    style = MaterialTheme.typography.bodyLarge,
-//                    modifier = Modifier
-//                        .padding(
-//                            top = 8.dp, start = 16.dp, end = 32.dp
-//                        )
-//                        .sharedElement(
-//                            rememberSharedContentState(key = "item-description${recipe.id}"),
-//                            visibilityScope
-//                        )
-//                )
-//            }
-//        }
-//    }
-//}

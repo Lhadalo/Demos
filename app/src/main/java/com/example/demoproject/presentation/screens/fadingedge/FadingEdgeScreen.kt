@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.example.demoproject.presentation.theme.spacing
 
 @Composable
 fun FadingEdgeScreen() {
@@ -27,8 +28,8 @@ fun FadingEdgeScreen() {
     Column(verticalArrangement = Arrangement.Center) {
         LazyColumn(
             state = state,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
+            contentPadding = PaddingValues(MaterialTheme.spacing.default),
             modifier = Modifier
                 .fillMaxWidth()
                 .topFadingEdge(
@@ -62,8 +63,8 @@ fun Chip(text: String, onClick: () -> Unit) {
         text = text,
         style = MaterialTheme.typography.labelLarge,
         modifier = Modifier
-            .clip(RoundedCornerShape(8.dp))
-            .border(1.5.dp, Color.Black, RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(MaterialTheme.spacing.small))
+            .border(1.5.dp, Color.Black, RoundedCornerShape(MaterialTheme.spacing.small))
             .padding(6.dp)
     )
 }

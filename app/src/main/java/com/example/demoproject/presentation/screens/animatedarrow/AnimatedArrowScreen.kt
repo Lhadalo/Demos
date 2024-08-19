@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.demoproject.presentation.theme.spacing
 import kotlinx.coroutines.delay
 
 @Composable
@@ -23,7 +24,7 @@ fun AnimatedArrowScreen() {
         isVisible = true
     }
 
-    Box(modifier = Modifier.padding(16.dp)) {
+    Box(modifier = Modifier.padding(MaterialTheme.spacing.default)) {
         AnimatedArrowPointer(
             modifier = Modifier.size(200.dp),
             color = MaterialTheme.colorScheme.primary,

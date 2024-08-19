@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,7 +30,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.demoproject.R
 import com.example.demoproject.presentation.theme.LatoFont
-import com.example.demoproject.presentation.theme.Typography
+import com.example.demoproject.presentation.theme.SpacingDefaults
+import com.example.demoproject.presentation.theme.spacing
 
 @Composable
 fun BankCard(
@@ -63,7 +65,7 @@ fun BankCard(
                     )
                 }
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.default),
                     modifier = Modifier
                         .align(Alignment.BottomStart)
                 ) {
@@ -123,7 +125,7 @@ private fun BankCardNumber(cardNumber: String) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 32.dp)
+            .padding(horizontal = MaterialTheme.spacing.large)
     ) {
         repeat(3) {
             BankCardDotGroup()
@@ -143,9 +145,9 @@ private fun BankCardNumber(cardNumber: String) {
 
 @Composable
 private fun BankCardDotGroup() {
-    Canvas(modifier = Modifier.width(48.dp)) {
+    Canvas(modifier = Modifier.width(MaterialTheme.spacing.extraLarge)) {
         val dotRadius = 4.dp.toPx()
-        val spaceBetweenDots = 8.dp.toPx()
+        val spaceBetweenDots = SpacingDefaults.SMALL.dp.toPx()
         repeat(4) { i ->
             drawCircle(
                 color = Color.White,
@@ -192,7 +194,7 @@ private fun BankCardLabelAndText(label: String, text: String) {
 @Composable
 @Preview
 private fun BankCardUiPreview() {
-    Box(Modifier.padding(16.dp)) {
+    Box(Modifier.padding(MaterialTheme.spacing.default)) {
         BankCard(
             modifier = Modifier,
             baseColor = Color.Green,

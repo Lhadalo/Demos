@@ -22,14 +22,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.example.demoproject.R
+import com.example.demoproject.presentation.theme.spacing
 
 @Composable
 fun ExpandCollapseScreen() {
     var isExpanded by remember { mutableStateOf(false) }
 
-    Column(modifier = Modifier.padding(16.dp)) {
+    Column(modifier = Modifier.padding(MaterialTheme.spacing.default)) {
         Header(
             isExpanded = isExpanded,
             onHeaderClicked = { isExpanded = !isExpanded }
@@ -58,7 +58,7 @@ private fun Header(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onHeaderClicked() }
-            .padding(vertical = 8.dp)
+            .padding(vertical = MaterialTheme.spacing.small)
     ) {
         Text(
             text = if (isExpanded) "Collapse" else "Expand",

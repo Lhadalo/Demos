@@ -1,7 +1,6 @@
 package com.example.demoproject.presentation.screens.strikethrough
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Checkbox
@@ -13,7 +12,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
 
@@ -57,7 +55,7 @@ private fun TodoItem(
             text = text,
             isStrikeThrough = checked,
             animateOnHide = true,
-            strikethroughStyle = SpanStyle(color = Color.Black.copy(0.32f)),
+            strikethroughStyle = SpanStyle(color = MaterialTheme.colorScheme.onSurface.copy(0.32f)),
             textStyle = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
             modifier = Modifier.clickable(
                 indication = null,
