@@ -19,7 +19,10 @@ fun App() {
     val navController = rememberNavController()
     Scaffold(
         topBar = {
-            DemoTopBar(title = navTitle, navController = navController)
+            DemoTopBar(
+                title = navTitle,
+                navController = navController
+            )
         }
     ) { innerPadding ->
         Box(modifier = Modifier.padding(innerPadding)) {

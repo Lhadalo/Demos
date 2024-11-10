@@ -41,7 +41,6 @@ fun ExpandCollapseScreen() {
     }
 }
 
-@Suppress("UNUSED_VARIABLE")
 @Composable
 private fun Header(
     isExpanded: Boolean,
@@ -61,13 +60,15 @@ private fun Header(
             .padding(vertical = MaterialTheme.spacing.small)
     ) {
         Text(
-            text = if (isExpanded) "Collapse" else "Expand",
+            text =
+            if (isExpanded) stringResource(R.string.common_collapse)
+            else stringResource(R.string.common_expand),
             style = MaterialTheme.typography.titleMedium
         )
         Icon(
             imageVector = Icons.Default.KeyboardArrowDown,
-            contentDescription = "Arrow",
-            modifier = Modifier.rotate(rotationDegree)
+            contentDescription = stringResource(R.string.common_arrow),
+            modifier = Modifier.rotate(rotationDegreeAnim)
         )
     }
 }

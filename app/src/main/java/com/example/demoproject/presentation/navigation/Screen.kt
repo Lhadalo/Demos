@@ -32,7 +32,4 @@ sealed interface Screen {
 
     @Serializable
     data object AnimatedArrow : Screen
-
-    @Serializable
-    data class PassData(val title: String, val description: String, val id: Int): Screen
 }

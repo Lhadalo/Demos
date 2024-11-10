@@ -12,17 +12,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
+import com.example.demoproject.R
 
 @Composable
 fun StrikeThroughTextScreen() {
     val tasks = listOf(
-        "Grab a coffee",
-        "Find a comfy spot",
-        "Write some code",
-        "????????????",
-        "Profit"
+        stringResource(R.string.grab_a_coffee),
+        stringResource(R.string.find_a_comfy_spot),
+        stringResource(R.string.write_some_code),
+        stringResource(R.string.question_marks),
+        stringResource(R.string.profit)
     )
 
     Column {

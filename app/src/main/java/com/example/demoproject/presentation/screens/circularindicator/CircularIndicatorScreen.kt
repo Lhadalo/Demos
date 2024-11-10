@@ -15,13 +15,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.demoproject.R
 import com.example.demoproject.presentation.theme.spacing
 
 @Composable
 fun CircularIndicatorScreen() {
     var value: Float by remember { mutableFloatStateOf(0f) }
     val maxValue: Float = 100f
-    val bottomLabel: String = "Data left"
+    val bottomLabel: String = stringResource(R.string.label_data_left)
     val unitLabel: String = "GB"
 
     Column(

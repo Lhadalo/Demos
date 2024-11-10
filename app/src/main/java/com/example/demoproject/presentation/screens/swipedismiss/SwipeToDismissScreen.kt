@@ -1,6 +1,8 @@
 package com.example.demoproject.presentation.screens.swipedismiss
 
+import android.widget.Toast
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
@@ -31,7 +34,11 @@ import com.example.demoproject.presentation.theme.spacing
 
 @Composable
 fun SwipeToDismissScreen() {
-    val emails = remember { mutableStateListOf(*Email.sampleEmails) }
+    val context = LocalContext.current
+    val emails = remember {
+        val sampleEmails = Email.getSampleEmails(context)
+        mutableStateListOf(*sampleEmails)
+    }
 
     LazyColumn {
         items(emails, key = { it.id }) { email ->
@@ -68,9 +75,13 @@ fun SwipeToDismissScreen() {
 
 @Composable
 private fun ListItem(title: String, subtitle: String) {
+    val context = LocalContext.current
     Card(
         shape = RectangleShape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        modifier = Modifier.clickable {
+            Toast.makeText(context, title, Toast.LENGTH_SHORT).show()
+        }
     ) {
         Row(
             modifier = Modifier
