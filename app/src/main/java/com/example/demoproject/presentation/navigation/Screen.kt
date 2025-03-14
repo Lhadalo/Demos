@@ -32,4 +32,7 @@ sealed interface Screen {
 
     @Serializable
     data object AnimatedArrow : Screen
+
+    @Serializable
+    data object OTPTextField : Screen
 }

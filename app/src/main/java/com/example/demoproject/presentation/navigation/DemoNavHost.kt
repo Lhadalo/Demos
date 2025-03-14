@@ -13,6 +13,7 @@ import com.example.demoproject.presentation.screens.cardui.CardUIScreen
 import com.example.demoproject.presentation.screens.circularindicator.CircularIndicatorScreen
 import com.example.demoproject.presentation.screens.expandcollapse.ExpandCollapseScreen
 import com.example.demoproject.presentation.screens.fadingedge.FadingEdgeScreen
+import com.example.demoproject.presentation.screens.otp.OtpScreen
 import com.example.demoproject.presentation.screens.sharedtransition.SharedTransitionScreen
 import com.example.demoproject.presentation.screens.strikethrough.StrikeThroughTextScreen
 import com.example.demoproject.presentation.screens.swipedismiss.SwipeToDismissScreen
@@ -82,6 +83,11 @@ fun DemoNavHost(
         composable<Screen.FadingEdge> {
             setTopBarTitle(stringResource(R.string.main_fading_edge))
             FadingEdgeScreen()
+        }
+
+        composable<Screen.OTPTextField> {
+            setTopBarTitle(stringResource(R.string.main_otp_textfield))
+            OtpScreen()
         }
     }
 }

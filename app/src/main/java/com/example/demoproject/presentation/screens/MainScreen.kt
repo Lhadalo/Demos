@@ -62,6 +62,10 @@ fun MainScreen(onNavigationEvent: (Screen) -> Unit) {
             label = stringResource(R.string.main_fading_edge),
             onClick = { onNavigationEvent(Screen.FadingEdge) }
         )
+        RowItem(
+            label = stringResource(R.string.main_otp_textfield),
+            onClick = { onNavigationEvent(Screen.OTPTextField) }
+        )
     }
 }
 

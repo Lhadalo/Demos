@@ -54,5 +54,8 @@
     <string name="cat_alert_dialog">😺 Cat Alert Dialog 😺</string>
     <string name="cat_alert_action">Meow</string>
     <string name="cat_alert_description">Please show your appreciation for all cats by pressing the button.</string>
+    <string name="submit">Submit</string>
+    <string name="clear">Clear</string>
+    <string name="main_otp_textfield">OTP TextField</string>
 
 </resources>

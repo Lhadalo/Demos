@@ -40,7 +40,7 @@ private val DefaultLightColorScheme = lightColorScheme(
 @Composable
 fun DemoProjectTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false, // Dynamic color is available on Android 12+
+    dynamicColor: Boolean = true, // Dynamic color is available on Android 12+
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -66,6 +66,7 @@ fun DemoProjectTheme(
         MaterialTheme(
             colorScheme = colorScheme,
             typography = Typography,
+            shapes = DemoShapes,
             content = content
         )
     }

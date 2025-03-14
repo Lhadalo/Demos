@@ -26,3 +26,7 @@ val honey = Color(0xffDA7C16);
 val pinkLight = Color(0xffF9B7B6);
 val green = Color(0xffADBE56);
 val red = Color(0xffCF252F);
+
+val PLCodingGreen = Color(0xff00f15e)
+val PLCodingLightGray = Color(0xff262626)
+val PLCodingGray = Color(0xff1c1c1c)
