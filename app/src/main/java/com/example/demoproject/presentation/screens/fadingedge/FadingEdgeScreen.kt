@@ -71,13 +71,9 @@ fun FadingEdgeScreen() {
 
 @Composable
 private fun ListItem(title: String, subtitle: String) {
-    val context = LocalContext.current
     Card(
         shape = RectangleShape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        modifier = Modifier.clickable {
-            Toast.makeText(context, title, Toast.LENGTH_SHORT).show()
-        }
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Row(
             modifier = Modifier

@@ -1,6 +1,5 @@
 package com.example.demoproject.presentation.screens.otp.field
 
-import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,36 +28,36 @@ class OtpInputState(val otpLength: Int) {
     internal var focusedIndex: Int? by mutableStateOf(null)
         private set
 
-    internal var validation: ValidationState by mutableStateOf(ValidationState.NORMAL)
+    internal var validationState: ValidationState by mutableStateOf(ValidationState.NORMAL)
         private set
 
-    fun getPassword(): String {
-        return currentCode
-            .mapNotNull { it }
-            .joinToString("")
-    }
-
-    fun setCurrentCode(value: String) {
-        val cleanValue = getCleanOtpCodeOrNull(value)
-        if (cleanValue != null) {
-            currentCode = cleanValue
+    val password: String
+        get() {
+            return currentCode
+                .mapNotNull { it }
+                .joinToString("")
         }
+
+    fun setCurrentCode(code: String): Boolean {
+        val cleanValues = getCleanOtpCodeOrNull(code) ?: return false
+        currentCode = cleanValues
+        return true
     }
 
     fun setValidationState(state: ValidationState) {
-        validation = state
+        validationState = state
     }
 
     fun clear() {
         val emptyCode = currentCode.map { null }
         currentCode = emptyCode
         focusedIndex = null
-        validation = ValidationState.NORMAL
+        validationState = ValidationState.NORMAL
     }
 
     internal fun updateCode(value: Char?, index: Int) {
-        val updatedCode = currentCode.mapIndexed { currentIndex, currentDigit ->
-            if (currentIndex == index) value else currentDigit
+        val updatedCode = currentCode.mapIndexed { currentIndex, currentValue ->
+            if (currentIndex == index) value else currentValue
         }
 
         val updatedFocusedIndex = updateFocusedIndex(value, index)
@@ -67,41 +66,42 @@ class OtpInputState(val otpLength: Int) {
         focusedIndex = updatedFocusedIndex
     }
 
-    internal fun updateFocusedIndex(index: Int) {
-        focusedIndex = index
-    }
-
     internal fun updateOnKeyboardBack() {
         val previousIndex = focusedIndex?.minus(1)?.coerceAtLeast(0)
         focusedIndex = previousIndex
     }
 
+    internal fun updateFocusedIndex(index: Int) {
+        focusedIndex = index
+    }
+
     private fun updateFocusedIndex(
-        digit: Char?,
+        value: Char?,
         index: Int
     ): Int? {
-        val wasDigitRemoved = digit == null
-        val alreadyHasDigit = currentCode.getOrNull(index) != null
+        val wasValueRemoved = value == null
+        val alreadyHasValue = currentCode.getOrNull(index) != null
 
-        return if (wasDigitRemoved || alreadyHasDigit) focusedIndex
-        else getNextFocusedCellIndexOrNull(currentCode, focusedIndex)
+        return if (wasValueRemoved || alreadyHasValue) focusedIndex
+        else getNextFocusedCellIndexOrNull(
+            maxLength = currentCode.size - 1,
+            currentFocusedIndex = focusedIndex
+        )
     }
 
     private fun getNextFocusedCellIndexOrNull(
-        currentCode: List<Char?>,
+        maxLength: Int,
         currentFocusedIndex: Int?
     ): Int? {
         val currentIndex = currentFocusedIndex ?: return null
-        if (currentIndex == currentCode.size - 1) {
+        if (currentIndex == maxLength) {
             return currentIndex
         }
 
         return getFirstEmptyCellIndexAfterFocusedIndex(currentFocusedIndex)
     }
 
-    private fun getFirstEmptyCellIndexAfterFocusedIndex(
-        currentFocusedIndex: Int
-    ): Int {
+    private fun getFirstEmptyCellIndexAfterFocusedIndex(currentFocusedIndex: Int): Int {
         currentCode.forEachIndexed { index, digit ->
             if (index <= currentFocusedIndex) {
                 return@forEachIndexed // Move to next iteration
@@ -113,14 +113,10 @@ class OtpInputState(val otpLength: Int) {
         return currentFocusedIndex
     }
 
-    private fun getCleanOtpCodeOrNull(rawValue: String): List<Char>? {
-        Log.d("OtpInputState", "Pasted value: $rawValue")
-
-        val cleanCode = rawValue
+    private fun getCleanOtpCodeOrNull(rawCode: String): List<Char>? {
+        val cleanCode = rawCode
             .filter { !it.isWhitespace() }
             .map { it.uppercaseChar() }
-
-        Log.d("OtpInputState", "Clean code: $cleanCode")
 
         if (cleanCode.size != otpLength) {
             return null

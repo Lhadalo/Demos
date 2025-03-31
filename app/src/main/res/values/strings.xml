@@ -57,5 +57,6 @@
     <string name="submit">Submit</string>
     <string name="clear">Clear</string>
     <string name="main_otp_textfield">OTP TextField</string>
+    <string name="error_paste_value">Could not paste that value! 🙃</string>
 
 </resources>

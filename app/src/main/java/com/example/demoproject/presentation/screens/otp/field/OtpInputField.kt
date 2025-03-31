@@ -1,5 +1,6 @@
 package com.example.demoproject.presentation.screens.otp.field
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -11,6 +12,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -19,14 +24,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.demoproject.R
 import com.example.demoproject.presentation.theme.DemoProjectTheme
 
 @Composable
 fun OtpInputField(
     state: OtpInputState,
-    onCompleted: (String) -> Unit,
+    onCompleted: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val focusRequesters = remember { List(state.otpLength) { FocusRequester() } }
     val focusManager = LocalFocusManager.current
 
@@ -41,7 +48,7 @@ fun OtpInputField(
         if (allDigitsEntered) {
             focusRequesters.forEach { it.freeFocus() }
             focusManager.clearFocus()
-            onCompleted(state.getPassword())
+            onCompleted()
         }
     }
 
@@ -54,7 +61,7 @@ fun OtpInputField(
             OtpInputCell(
                 value = value,
                 focusRequester = focusRequesters[index],
-                validationState = state.validation,
+                validationState = state.validationState,
                 textStyle = rememberOtpTextStyle(state.otpLength),
                 onFocusChanged = { isFocused ->
                     if (isFocused) {
@@ -64,15 +71,26 @@ fun OtpInputField(
                 onValueChanged = { newValue ->
                     state.updateCode(value = newValue, index = index)
                 },
-                onBackPressed = {
-                    state.updateOnKeyboardBack()
-                },
                 onValuePasted = { pastedValue ->
-                    state.setCurrentCode(pastedValue)
+                    val successful = state.setCurrentCode(pastedValue)
+                    if (!successful) {
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.error_paste_value),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 },
                 modifier = Modifier
                     .weight(1f)
                     .aspectRatio(1f)
+                    .onKeyEvent { event ->
+                        if (event.key == Key.Backspace && value == null) {
+                            state.updateOnKeyboardBack()
+                            return@onKeyEvent true
+                        }
+                        false
+                    }
             )
         }
     }
@@ -81,16 +99,14 @@ fun OtpInputField(
 
 @Composable
 private fun rememberOtpTextStyle(otpLength: Int): TextStyle {
-    val textColor = MaterialTheme.colorScheme.primary
+    val fontSize = remember { getFontSizeForOtpLength(otpLength) }
 
-    return remember {
-        TextStyle(
-            textAlign = TextAlign.Center,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = getFontSizeForOtpLength(otpLength),
-            color = textColor
-        )
-    }
+    return TextStyle(
+        textAlign = TextAlign.Center,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = fontSize,
+        color = MaterialTheme.colorScheme.primary
+    )
 }
 
 private fun getFontSizeForOtpLength(length: Int): TextUnit {

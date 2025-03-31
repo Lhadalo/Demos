@@ -39,7 +39,6 @@ fun OtpInputCell(
     textStyle: TextStyle,
     onFocusChanged: (Boolean) -> Unit,
     onValueChanged: (Char?) -> Unit,
-    onBackPressed: () -> Unit,
     onValuePasted: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -98,13 +97,6 @@ fun OtpInputCell(
                 .onFocusChanged { state ->
                     isFocused = state.isFocused
                     onFocusChanged(state.isFocused)
-                }
-                .onKeyEvent { event ->
-                    if (event.key == Key.Backspace && value == null) {
-                        onBackPressed()
-                        return@onKeyEvent true
-                    }
-                    false
                 }
         )
     }
