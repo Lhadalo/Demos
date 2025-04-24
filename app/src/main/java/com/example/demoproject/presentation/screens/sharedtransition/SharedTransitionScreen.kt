@@ -1,8 +1,11 @@
 package com.example.demoproject.presentation.screens.sharedtransition
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -22,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -59,6 +63,10 @@ fun SharedTransitionScreen() {
     val listState = rememberLazyListState()
     var state by remember { mutableStateOf<State>(State.List) }
 
+    BackHandler(enabled = state is State.Details) {
+        state = State.List
+    }
+
     SharedTransitionLayout(modifier = Modifier.fillMaxSize()) {
         AnimatedContent(
             state,
@@ -74,173 +82,198 @@ fun SharedTransitionScreen() {
         ) { item ->
             when (item) {
                 State.List -> {
-                    LazyColumn(
-                        state = listState,
-                        contentPadding = PaddingValues(vertical = MaterialTheme.spacing.default)
+                    RecipeList(
+                        recipes = exampleRecipes,
+                        onRecipeClicked = { state = State.Details(it) },
+                        sharedTransitionScope = this@SharedTransitionLayout,
+                        animatedVisibilityScope = this@AnimatedContent,
+                        listState = listState
+                    )
+                }
+
+                is State.Details -> {
+                    RecipeDetailsContent(
+                        recipe = item.item,
+                        onRecipeClicked = { state = State.List },
+                        sharedTransitionScope = this@SharedTransitionLayout,
+                        animatedVisibilityScope = this@AnimatedContent
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Composable
+fun RecipeList(
+    recipes: List<Recipe>,
+    onRecipeClicked: (Recipe) -> Unit,
+    listState: LazyListState,
+    sharedTransitionScope: SharedTransitionScope,
+    animatedVisibilityScope: AnimatedVisibilityScope
+) {
+    with(sharedTransitionScope) {
+        LazyColumn(
+            state = listState,
+            contentPadding = PaddingValues(vertical = MaterialTheme.spacing.default)
+        ) {
+            items(recipes) { recipe ->
+                Box(modifier = Modifier) {
+                    val foreground = remember { getForegroundContrastColor(recipe.bgColor) }
+                    Box(
+                        modifier = Modifier
+                            .padding(MaterialTheme.spacing.default)
+                            .fillMaxWidth()
+                            .height(300.dp)
+                            .background(
+                                color = recipe.bgColor,
+                                shape = RoundedCornerShape(35.dp)
+                            )
+                            .clip(RoundedCornerShape(35.dp))
+                            .clickable { onRecipeClicked(recipe) }
                     ) {
-                        items(exampleRecipes) { recipe ->
-                            Box(modifier = Modifier) {
-                                val foreground =
-                                    remember { getForegroundContrastColor(recipe.bgColor) }
-                                Box(
-                                    modifier = Modifier
-                                        .padding(MaterialTheme.spacing.default)
-                                        .fillMaxWidth()
-                                        .height(300.dp)
-                                        .background(
-                                            recipe.bgColor,
-                                            RoundedCornerShape(35.dp)
-                                        )
-                                        .clip(RoundedCornerShape(35.dp))
-                                        .clickable {
-                                            state = State.Details(recipe)
-                                        }
+                        Column(
+                            Modifier
+                                .fillMaxHeight()
+                                .padding(MaterialTheme.spacing.default)
+                                .padding(bottom = MaterialTheme.spacing.default)
+                                .fillMaxWidth(),
+                            verticalArrangement = Arrangement.Bottom
+                        ) {
+                            Text(
+                                text = recipe.title,
+                                style = MaterialTheme.typography.titleLarge,
+                                color = foreground,
+                                modifier = Modifier.sharedElement(
+                                    rememberSharedContentState(key = "item-title${recipe.id}"),
+                                    animatedVisibilityScope = animatedVisibilityScope,
+                                )
+                            )
 
-                                ) {
-                                    Column(
-                                        Modifier
-                                            .fillMaxHeight()
-                                            .padding(MaterialTheme.spacing.default)
-                                            .padding(bottom = MaterialTheme.spacing.default)
-                                            .fillMaxWidth(),
-                                        verticalArrangement = Arrangement.Bottom
-                                    ) {
-                                        Text(
-                                            text = recipe.title,
-                                            style = MaterialTheme.typography.titleLarge,
-                                            color = foreground,
-                                            modifier = Modifier.sharedElement(
-                                                rememberSharedContentState(
-                                                    key = "item-title${recipe.id}"
-                                                ),
-                                                this@AnimatedContent,
-                                            )
-                                        )
+                            Text(
+                                text = recipe.description,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = foreground,
+                                maxLines = 5,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier
+                                    .padding(top = MaterialTheme.spacing.small)
+                                    .sharedElement(
+                                        rememberSharedContentState(key = "item-description${recipe.id}"),
+                                        animatedVisibilityScope = animatedVisibilityScope,
+                                    )
+                            )
+                        }
+                    }
+                    AnimatedImageWrapper(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .fillMaxWidth(0.45f)
+                            .aspectRatio(1f)
+                            .padding(bottom = MaterialTheme.spacing.default)
+                    ) {
+                        Box(modifier = Modifier) {
+                            Image(
+                                painter = painterResource(id = recipe.image),
+                                contentDescription = recipe.title,
+                                modifier = Modifier
+                                    .sharedElement(
+                                        rememberSharedContentState(key = "item-image${recipe.id}"),
+                                        animatedVisibilityScope = animatedVisibilityScope,
+                                    )
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
-                                        Text(
-                                            text = recipe.description,
-                                            style = MaterialTheme.typography.bodyLarge,
-                                            color = foreground,
-                                            maxLines = 5,
-                                            overflow = TextOverflow.Ellipsis,
-                                            modifier = Modifier
-                                                .padding(top = MaterialTheme.spacing.small)
-                                                .sharedElement(
-                                                    rememberSharedContentState(
-                                                        key = "item-description${recipe.id}"
-                                                    ),
-                                                    this@AnimatedContent,
-                                                )
-                                        )
-                                    }
-                                }
-                                AnimatedImageWrapper(
-                                    modifier = Modifier
-                                        .align(Alignment.TopEnd)
-                                        .fillMaxWidth(0.45f)
-                                        .aspectRatio(1f)
-                                        .padding(bottom = MaterialTheme.spacing.default)
-                                ) {
-                                    Box(modifier = Modifier) {
-                                        Image(
-                                            painter = painterResource(id = recipe.image),
-                                            contentDescription = recipe.title,
-                                            modifier = Modifier
-                                                .sharedElement(
-                                                    rememberSharedContentState(
-                                                        key = "item-image${recipe.id}"
-                                                    ),
-                                                    this@AnimatedContent,
-                                                )
-                                        )
-                                    }
-                                }
-                            }
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Composable
+fun RecipeDetailsContent(
+    recipe: Recipe,
+    onRecipeClicked: () -> Unit,
+    sharedTransitionScope: SharedTransitionScope,
+    animatedVisibilityScope: AnimatedVisibilityScope
+) {
+    with(sharedTransitionScope) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(if (recipe.bgColor == sugar) yellow else sugar)
+        ) {
+            LazyColumn(modifier = Modifier.fillMaxSize()) {
+                item {
+                    Box(
+                        modifier = Modifier
+                            .background(
+                                recipe.bgColor,
+                                RoundedCornerShape(
+                                    bottomStart = 35.dp,
+                                    bottomEnd = 35.dp
+                                )
+                            )
+                            .height(360.dp)
+                            .fillMaxWidth()
+                            .clip(
+                                RoundedCornerShape(
+                                    bottomStart = 35.dp,
+                                    bottomEnd = 35.dp
+                                )
+                            )
+                            .clickable { onRecipeClicked() }
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .aspectRatio(1f)
+                                .align(Alignment.Center)
+                        ) {
+                            Image(
+                                painter = painterResource(id = recipe.image),
+                                contentDescription = recipe.title,
+                                modifier = Modifier
+                                    .aspectRatio(1f)
+                                    .padding(MaterialTheme.spacing.default)
+                                    .background(Color.Transparent, CircleShape)
+                                    .sharedElement(
+                                        rememberSharedContentState(key = "item-image${recipe.id}"),
+                                        animatedVisibilityScope = animatedVisibilityScope
+                                    )
+                                    .fillMaxWidth()
+                            )
                         }
                     }
                 }
 
-                is State.Details -> {
-                    val recipe = item.item
-                    Box(
+                item {
+                    Text(
+                        text = recipe.title,
+                        style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier
-                            .fillMaxSize()
-                            .background(if (recipe.bgColor == sugar) yellow else sugar)
-                    ) {
-                        LazyColumn(modifier = Modifier.fillMaxSize()) {
-                            item {
-                                Box(
-                                    modifier = Modifier
-                                        .background(
-                                            recipe.bgColor,
-                                            RoundedCornerShape(
-                                                bottomStart = 35.dp,
-                                                bottomEnd = 35.dp
-                                            )
-                                        )
-                                        .height(360.dp)
-                                        .fillMaxWidth()
-                                        .clip(
-                                            RoundedCornerShape(
-                                                bottomStart = 35.dp,
-                                                bottomEnd = 35.dp
-                                            )
-                                        )
-                                        .clickable {
-                                            state = State.List
-                                        }
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .aspectRatio(1f)
-                                            .align(Alignment.Center)
-                                    ) {
-                                        Image(
-                                            painter = painterResource(id = recipe.image),
-                                            contentDescription = recipe.title,
-                                            modifier = Modifier
-                                                .aspectRatio(1f)
-                                                .padding(MaterialTheme.spacing.default)
-                                                .background(Color.Transparent, CircleShape)
-                                                .sharedElement(
-                                                    rememberSharedContentState(key = "item-image${recipe.id}"),
-                                                    this@AnimatedContent
-                                                )
-                                                .fillMaxWidth()
-                                        )
-                                    }
-                                }
-                            }
-
-                            item {
-                                Text(
-                                    text = recipe.title,
-                                    style = MaterialTheme.typography.titleLarge,
-                                    modifier = Modifier
-                                        .padding(top = MaterialTheme.spacing.default)
-                                        .padding(horizontal = MaterialTheme.spacing.default)
-                                        .sharedElement(
-                                            rememberSharedContentState(key = "item-title${recipe.id}"),
-                                            this@AnimatedContent,
-                                        )
-                                )
-                                Text(
-                                    text = recipe.description,
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    modifier = Modifier
-                                        .padding(
-                                            top = MaterialTheme.spacing.small,
-                                            start = MaterialTheme.spacing.default,
-                                            end = MaterialTheme.spacing.large
-                                        )
-                                        .sharedElement(
-                                            rememberSharedContentState(key = "item-description${recipe.id}"),
-                                            this@AnimatedContent,
-                                        )
-                                )
-                            }
-                        }
-                    }
+                            .padding(top = MaterialTheme.spacing.default)
+                            .padding(horizontal = MaterialTheme.spacing.default)
+                            .sharedElement(
+                                rememberSharedContentState(key = "item-title${recipe.id}"),
+                                animatedVisibilityScope = animatedVisibilityScope
+                            )
+                    )
+                    Text(
+                        text = recipe.description,
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier
+                            .padding(
+                                top = MaterialTheme.spacing.small,
+                                start = MaterialTheme.spacing.default,
+                                end = MaterialTheme.spacing.large
+                            )
+                            .sharedElement(
+                                rememberSharedContentState(key = "item-description${recipe.id}"),
+                                animatedVisibilityScope = animatedVisibilityScope,
+                            )
+                    )
                 }
             }
         }

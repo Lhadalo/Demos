@@ -61,7 +61,7 @@ fun OtpInputField(
             OtpInputCell(
                 value = value,
                 focusRequester = focusRequesters[index],
-                validationState = state.validationState,
+                validationState = state.validation,
                 textStyle = rememberOtpTextStyle(state.otpLength),
                 onFocusChanged = { isFocused ->
                     if (isFocused) {
@@ -72,6 +72,7 @@ fun OtpInputField(
                     state.updateCode(value = newValue, index = index)
                 },
                 onValuePasted = { pastedValue ->
+                    focusManager.clearFocus()
                     val successful = state.setCurrentCode(pastedValue)
                     if (!successful) {
                         Toast.makeText(

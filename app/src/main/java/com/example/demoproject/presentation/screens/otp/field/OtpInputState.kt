@@ -28,7 +28,7 @@ class OtpInputState(val otpLength: Int) {
     internal var focusedIndex: Int? by mutableStateOf(null)
         private set
 
-    internal var validationState: ValidationState by mutableStateOf(ValidationState.NORMAL)
+    internal var validation: ValidationState by mutableStateOf(ValidationState.NORMAL)
         private set
 
     val password: String
@@ -45,14 +45,14 @@ class OtpInputState(val otpLength: Int) {
     }
 
     fun setValidationState(state: ValidationState) {
-        validationState = state
+        validation = state
     }
 
     fun clear() {
         val emptyCode = currentCode.map { null }
         currentCode = emptyCode
         focusedIndex = null
-        validationState = ValidationState.NORMAL
+        validation = ValidationState.NORMAL
     }
 
     internal fun updateCode(value: Char?, index: Int) {
