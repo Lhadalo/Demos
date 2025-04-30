@@ -35,4 +35,10 @@ sealed interface Screen {
 
     @Serializable
     data object OTPTextField : Screen
+
+    @Serializable
+    data object Permissions : Screen
+
+    @Serializable
+    data object CustomAppBar : Screen
 }

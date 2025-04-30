@@ -42,4 +42,5 @@
     <string name="submit">Skicka</string>
     <string name="clear">Rensa</string>
     <string name="main_otp_textfield">EGL text-fält</string>
+    <string name="custom_app_bar">Anpassad Appbar</string>
 </resources>
