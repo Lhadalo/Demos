@@ -38,10 +38,7 @@ fun PermissionsScreen() {
     )
 
     RequestPermissionsHandler(
-        manager = manager,
-        onPermissionsGranted = {
-
-        }
+        manager = manager
     )
 
     PermissionsScreenContent(

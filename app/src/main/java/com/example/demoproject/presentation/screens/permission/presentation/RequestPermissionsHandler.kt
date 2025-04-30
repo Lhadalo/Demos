@@ -1,7 +1,6 @@
 package com.example.demoproject.presentation.screens.permission.presentation
 
-import android.app.Activity
-import android.util.Log
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -15,13 +14,16 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.demoproject.presentation.screens.permission.manager.RequestPermissionsManager
-import com.example.demoproject.presentation.screens.permission.openAppSetting
+import com.example.demoproject.presentation.screens.permission.manager.openAppSetting
 import com.example.demoproject.presentation.theme.spacing
 
 @Composable
@@ -29,8 +31,6 @@ fun RequestPermissionsHandler(
     manager: RequestPermissionsManager,
     onPermissionsGranted: () -> Unit = {}
 ) {
-    val context = LocalContext.current
-    val activity = context as Activity
     val state = manager.state
 
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -38,16 +38,24 @@ fun RequestPermissionsHandler(
         onResult = { manager.onPermissionResult(it) }
     )
 
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val lifecycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsState()
+    LaunchedEffect(lifecycleState) {
+        if (lifecycleState.isAtLeast(Lifecycle.State.STARTED)) {
+            manager.checkPermissions()
+        }
+    }
+
     LaunchedEffect(state.requestPermissions) {
         if (!manager.permissionsGranted && state.requestPermissions) {
-            Log.d("TestHej", "Will try to grant permissions")
             permissionLauncher.launch(state.permissions.toTypedArray())
         }
     }
 
+    val activity = LocalActivity.current
     LaunchedEffect(state.navigateToSettings) {
         if (state.navigateToSettings) {
-            activity.openAppSetting()
+            activity?.openAppSetting()
             manager.onSystemSettingsWasOpened()
         }
     }

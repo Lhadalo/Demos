@@ -11,7 +11,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.example.demoproject.presentation.screens.permission.model.PermissionModel
-import com.example.demoproject.presentation.screens.permission.permissionGranted
 
 class RequestPermissionsManager(
     private var context: Context?,
@@ -32,9 +31,8 @@ class RequestPermissionsManager(
     )
         private set
 
-    var permissionsGranted by mutableStateOf(
-        neededPermissions.all { context?.permissionGranted(it) == true }
-    )
+    var permissionsGranted by mutableStateOf(false)
+        private set
 
     fun onPermissionResult(result: Map<String, Boolean>) {
         state = state.copy(requestPermissions = false)
@@ -60,8 +58,14 @@ class RequestPermissionsManager(
         } else {
             // All permissions was granted
             permissionsGranted = true
-            Log.d("TestHej", "All permissions granted")
+            Log.d("PermissionsManager", "All permissions granted")
         }
+    }
+
+    fun checkPermissions() {
+        val permissionsGranted = neededPermissions.all { context?.permissionGranted(it) == true }
+        Log.d("PermissionsManager", "Permissions are granted: $permissionsGranted")
+        this.permissionsGranted = permissionsGranted
     }
 
     fun requestPermissions() {
@@ -97,7 +101,8 @@ fun rememberPermissionsManager(
     initRequestPermissions: Boolean = true
 ): RequestPermissionsManager {
     val context = LocalContext.current
-    val manager = remember { RequestPermissionsManager(context, permissions, initRequestPermissions) }
+    val manager =
+        remember { RequestPermissionsManager(context, permissions, initRequestPermissions) }
 
     DisposableEffect(Unit) {
         onDispose {
