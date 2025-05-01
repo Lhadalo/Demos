@@ -67,7 +67,7 @@ fun MainScreen(onNavigationEvent: (Screen) -> Unit) {
             onClick = { onNavigationEvent(Screen.OTPTextField) }
         )
         RowItem(
-            label = "Permissions Handler",
+            label = stringResource(R.string.permissions_handler),
             onClick = { onNavigationEvent(Screen.Permissions) }
         )
     }

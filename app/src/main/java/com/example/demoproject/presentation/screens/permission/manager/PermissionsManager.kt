@@ -34,7 +34,7 @@ class RequestPermissionsManager(
     var permissionsGranted by mutableStateOf(false)
         private set
 
-    fun onPermissionResult(result: Map<String, Boolean>) {
+    fun onPermissionResult(result: Map<String, Boolean>): Boolean {
         state = state.copy(requestPermissions = false)
         endPermissionRequest = System.currentTimeMillis()
 
@@ -58,14 +58,15 @@ class RequestPermissionsManager(
         } else {
             // All permissions was granted
             permissionsGranted = true
-            Log.d("PermissionsManager", "All permissions granted")
+            return true
         }
+
+        return false
     }
 
-    fun checkPermissions() {
-        val permissionsGranted = neededPermissions.all { context?.permissionGranted(it) == true }
-        Log.d("PermissionsManager", "Permissions are granted: $permissionsGranted")
-        this.permissionsGranted = permissionsGranted
+    fun checkPermissions(): Boolean {
+        return neededPermissions.all { context?.permissionGranted(it) == true }
+            .also { this.permissionsGranted = it }
     }
 
     fun requestPermissions() {

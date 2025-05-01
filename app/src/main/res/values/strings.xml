@@ -57,7 +57,14 @@
     <string name="submit">Submit</string>
     <string name="clear">Clear</string>
     <string name="main_otp_textfield">OTP TextField</string>
-    <string name="error_paste_value">Could not paste that value! 🙃</string>
+    <string name="error_paste_value" translatable="false">Could not paste that value! 🙃</string>
     <string name="custom_app_bar">Custom App Bar</string>
+    <string name="permissions_handler">Permissions Handler</string>
+    <string name="rational_access_coarse_location">Access to coarse location is needed</string>
+    <string name="rational_access_fine_location">Access to fine location is needed</string>
+    <string name="rational_access_notifications">Access to notifications is needed</string>
+    <string name="all_permissions_are_granted">All permissions are granted</string>
+    <string name="info_permissions_not_granted">Permissions are not granted. Tap the button to request them.</string>
+    <string name="button_request_permissions">Request the permissions</string>
 
 </resources>

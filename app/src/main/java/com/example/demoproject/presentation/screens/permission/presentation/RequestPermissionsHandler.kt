@@ -29,13 +29,16 @@ import com.example.demoproject.presentation.theme.spacing
 @Composable
 fun RequestPermissionsHandler(
     manager: RequestPermissionsManager,
-    onPermissionsGranted: () -> Unit = {}
+    onPermissionsResult: (Boolean) -> Unit = {}
 ) {
     val state = manager.state
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
-        onResult = { manager.onPermissionResult(it) }
+        onResult = {
+            val result = manager.onPermissionResult(it)
+            onPermissionsResult(result)
+        }
     )
 
     val lifecycleOwner = LocalLifecycleOwner.current
