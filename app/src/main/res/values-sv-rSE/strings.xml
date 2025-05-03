@@ -50,4 +50,5 @@
     <string name="all_permissions_are_granted">Alla behörigheter har beviljats</string>
     <string name="info_permissions_not_granted">Behörigheter har inte beviljats. Klicka på knappen för att begära dem.</string>
     <string name="button_request_permissions">Begär behörigheter</string>
+    <string name="read_more">Läs mer</string>
 </resources>

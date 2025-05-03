@@ -2,6 +2,7 @@
     <!-- Untranslatable -->
     <string name="app_name" translatable="false">Demo Project</string>
     <string name="lorem_ipsum" translatable="false">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</string>
+    <string name="lorem_ipsum_sentence" translatable="false">Veniam nostrud elit minim elit commodo consectetur voluptate. Ullamco consequat incididunt ad sint commodo id ipsum consequat Lorem tempor cillum Lorem magna irure.</string>
 
     <!-- Card UI -->
     <string name="card_card_holder">card holder</string>
@@ -66,5 +67,6 @@
     <string name="all_permissions_are_granted">All permissions are granted</string>
     <string name="info_permissions_not_granted">Permissions are not granted. Tap the button to request them.</string>
     <string name="button_request_permissions">Request the permissions</string>
+    <string name="read_more">Read more</string>
 
 </resources>

@@ -3,7 +3,6 @@ package com.example.demoproject.presentation.navigation
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -20,6 +19,9 @@ import com.example.demoproject.presentation.screens.cardui.CardUIScreen
 import com.example.demoproject.presentation.screens.circularindicator.CircularIndicatorScreen
 import com.example.demoproject.presentation.screens.expandcollapse.ExpandCollapseScreen
 import com.example.demoproject.presentation.screens.fadingedge.FadingEdgeScreen
+import com.example.demoproject.presentation.screens.look_ahead_scope.LookAheadScreen
+import com.example.demoproject.presentation.screens.look_ahead_scope.versions.BoxPositionAnimScreen
+import com.example.demoproject.presentation.screens.look_ahead_scope.versions.BoxPositionSizeAnimScreen
 import com.example.demoproject.presentation.screens.otp.OtpScreen
 import com.example.demoproject.presentation.screens.permission.PermissionsScreen
 import com.example.demoproject.presentation.screens.sharedtransition.SharedTransitionScreen
@@ -29,21 +31,14 @@ import com.example.demoproject.presentation.screens.swipedismiss.SwipeToDismissS
 @Composable
 fun MainNavHost() {
     val (title, setTitle) = remember { mutableStateOf("") }
-    val (isTopBarVisible, setIsTopBarVisible) = remember { mutableStateOf(true) }
     val navController = rememberNavController()
-
-    LaunchedEffect(title) {
-        setIsTopBarVisible(true)
-    }
 
     Scaffold(
         topBar = {
-            if (isTopBarVisible) {
-                DemoTopBar(
-                    title = title,
-                    navController = navController
-                )
-            }
+            DemoTopBar(
+                title = title,
+                navController = navController
+            )
         }
     ) { innerPadding ->
         NavHost(
@@ -57,7 +52,6 @@ fun MainNavHost() {
         ) {
             composable<Screen.Main> {
                 setTitle(stringResource(R.string.main_title))
-                setIsTopBarVisible(true)
                 MainScreen(
                     onNavigationEvent = { screen ->
                         navController.navigate(screen)
@@ -118,6 +112,25 @@ fun MainNavHost() {
             composable<Screen.Permissions> {
                 setTitle("Permissions")
                 PermissionsScreen()
+            }
+
+            composable<Screen.LookAhead> {
+                setTitle("Look Ahead")
+                LookAheadScreen(
+                    onNavigationEvent = { screen ->
+                        navController.navigate(screen)
+                    }
+                )
+            }
+
+            composable<Screen.BoxPositionAnim> {
+                setTitle("Box Position")
+                BoxPositionAnimScreen()
+            }
+
+            composable<Screen.BoxPositionSizeAnim> {
+                setTitle("Box Position Size")
+                BoxPositionSizeAnimScreen()
             }
         }
     }

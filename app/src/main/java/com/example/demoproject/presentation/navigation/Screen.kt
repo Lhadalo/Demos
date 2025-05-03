@@ -40,5 +40,11 @@ sealed interface Screen {
     data object Permissions : Screen
 
     @Serializable
-    data object CustomAppBar : Screen
+    data object LookAhead : Screen
+
+    @Serializable
+    data object BoxPositionAnim : Screen
+
+    @Serializable
+    data object BoxPositionSizeAnim : Screen
 }

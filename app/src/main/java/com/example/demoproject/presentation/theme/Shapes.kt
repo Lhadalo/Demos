@@ -6,6 +6,6 @@ import androidx.compose.ui.unit.dp
 
 val DemoShapes = Shapes(
     small = RoundedCornerShape(2.dp),
-    medium = RoundedCornerShape(8.dp),
-    large = RoundedCornerShape(10.dp)
+    medium = RoundedCornerShape(10),
+    large = RoundedCornerShape(25)
 )
