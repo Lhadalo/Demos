@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
+import com.example.demoproject.presentation.screens.look_ahead_scope.components.ColorBox
 import com.example.demoproject.presentation.screens.look_ahead_scope.components.boxColors
 
 private const val ANIMATION_DURATION = 500
@@ -46,14 +47,13 @@ fun BoxPositionSizeAnimScreen() {
         val boxes = remember {
             movableContentWithReceiverOf<LookaheadScope> {
                 boxColors.forEach { color ->
-                    Box(
-                        modifier = Modifier
-                            .padding(8.dp)
-                            .size(if (isInColumn) 80.dp else 20.dp)
-                            .clickable { isInColumn = !isInColumn }
-                            .animateLayout(this)
-                            .background(color, MaterialTheme.shapes.large)
+                    ColorBox(
+                        color = color,
+                        size = if (isInColumn) 80.dp else 30.dp,
+                        modifier = Modifier.animateLayout(this@LookaheadScope),
+                        onClick = { isInColumn = !isInColumn }
                     )
+
                 }
             }
         }

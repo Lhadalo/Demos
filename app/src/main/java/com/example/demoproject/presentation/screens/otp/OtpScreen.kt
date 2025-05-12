@@ -18,7 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -41,7 +40,7 @@ fun OtpScreen() {
     val coroutineScope = rememberCoroutineScope()
 
     fun validatePassword(password: String) {
-        val isValid = password == VALID_OTP
+        val isValid = (password == VALID_OTP)
         inputState.setValidationState(
             if (isValid) ValidationState.SUCCESS
             else ValidationState.ERROR
@@ -93,7 +92,7 @@ private fun OtpScreenContent(
             modifier = Modifier.padding(top = 32.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            ClipboardButton("123456789")
+            ClipboardButton("12345678")
 
             ClipboardButton("1<!%%%")
 

@@ -67,9 +67,9 @@ fun SharedTransitionScreen() {
         state = State.List
     }
 
-    SharedTransitionLayout(modifier = Modifier.fillMaxSize()) {
+    SharedTransitionLayout {
         AnimatedContent(
-            state,
+            targetState = state,
             label = "",
             contentKey = { it.javaClass },
             transitionSpec = {

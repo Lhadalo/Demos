@@ -10,6 +10,15 @@ sealed interface Screen {
     data object ExpandCollapse : Screen
 
     @Serializable
+    data object Components : Screen
+
+    @Serializable
+    data object Animations : Screen
+
+    @Serializable
+    data object Other : Screen
+
+    @Serializable
     data object StrikeThrough : Screen
 
     @Serializable
@@ -47,4 +56,7 @@ sealed interface Screen {
 
     @Serializable
     data object BoxPositionSizeAnim : Screen
+
+    @Serializable
+    data object ContainerTransform : Screen
 }

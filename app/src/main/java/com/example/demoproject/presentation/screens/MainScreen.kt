@@ -5,8 +5,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import com.example.demoproject.R
 import com.example.demoproject.presentation.components.RowItem
 import com.example.demoproject.presentation.navigation.Screen
 
@@ -17,52 +15,18 @@ fun MainScreen(onNavigationEvent: (Screen) -> Unit) {
             .verticalScroll(rememberScrollState())
     ) {
         RowItem(
-            label = stringResource(R.string.main_expand_collapse),
-            onClick = { onNavigationEvent(Screen.ExpandCollapse) }
+            label = "Components",
+            description = "UI components to use",
+            onClick = { onNavigationEvent(Screen.Components) }
         )
         RowItem(
-            label = stringResource(R.string.main_strike_through),
-            onClick = { onNavigationEvent(Screen.StrikeThrough) }
+            label = "Animations",
+            description = "Examples of animations",
+            onClick = { onNavigationEvent(Screen.Animations) }
         )
         RowItem(
-            label = stringResource(R.string.main_circular_indicator),
-            onClick = { onNavigationEvent(Screen.CircularIndicator) }
-        )
-        RowItem(
-            label = stringResource(R.string.main_swipe_to_dismiss),
-            onClick = { onNavigationEvent(Screen.SwipeToDismiss) }
-        )
-        RowItem(
-            label = stringResource(R.string.main_card_ui),
-            onClick = { onNavigationEvent(Screen.CardUI) }
-        )
-        RowItem(
-            label = stringResource(R.string.main_shared_transition),
-            onClick = { onNavigationEvent(Screen.SharedTransition) }
-        )
-        RowItem(
-            label = stringResource(R.string.main_animated_dialog),
-            onClick = { onNavigationEvent(Screen.AnimatedDialog) }
-        )
-        RowItem(
-            label = stringResource(R.string.main_animated_arrow),
-            onClick = { onNavigationEvent(Screen.AnimatedArrow) }
-        )
-        RowItem(
-            label = stringResource(R.string.main_fading_edge),
-            onClick = { onNavigationEvent(Screen.FadingEdge) }
-        )
-        RowItem(
-            label = stringResource(R.string.main_otp_textfield),
-            onClick = { onNavigationEvent(Screen.OTPTextField) }
-        )
-        RowItem(
-            label = stringResource(R.string.permissions_handler),
-            onClick = { onNavigationEvent(Screen.Permissions) }
-        )
-        RowItem(
-            label = "Look ahead scope",
-            onClick = { onNavigationEvent(Screen.LookAhead) }
+            label = "Other",
+            onClick = { onNavigationEvent(Screen.Other) }
         )
     }
 }

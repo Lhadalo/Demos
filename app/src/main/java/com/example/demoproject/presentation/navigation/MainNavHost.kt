@@ -16,12 +16,16 @@ import com.example.demoproject.presentation.screens.MainScreen
 import com.example.demoproject.presentation.screens.animatedarrow.AnimatedArrowScreen
 import com.example.demoproject.presentation.screens.animateddialog.AnimatedDialogScreen
 import com.example.demoproject.presentation.screens.cardui.CardUIScreen
+import com.example.demoproject.presentation.screens.categories.AnimationCategoryScreen
+import com.example.demoproject.presentation.screens.categories.ComponentCategoryScreen
+import com.example.demoproject.presentation.screens.categories.OtherCategoryScreen
 import com.example.demoproject.presentation.screens.circularindicator.CircularIndicatorScreen
 import com.example.demoproject.presentation.screens.expandcollapse.ExpandCollapseScreen
 import com.example.demoproject.presentation.screens.fadingedge.FadingEdgeScreen
 import com.example.demoproject.presentation.screens.look_ahead_scope.LookAheadScreen
 import com.example.demoproject.presentation.screens.look_ahead_scope.versions.BoxPositionAnimScreen
 import com.example.demoproject.presentation.screens.look_ahead_scope.versions.BoxPositionSizeAnimScreen
+import com.example.demoproject.presentation.screens.look_ahead_scope.versions.ContainerTransformScreen
 import com.example.demoproject.presentation.screens.otp.OtpScreen
 import com.example.demoproject.presentation.screens.permission.PermissionsScreen
 import com.example.demoproject.presentation.screens.sharedtransition.SharedTransitionScreen
@@ -32,6 +36,10 @@ import com.example.demoproject.presentation.screens.swipedismiss.SwipeToDismissS
 fun MainNavHost() {
     val (title, setTitle) = remember { mutableStateOf("") }
     val navController = rememberNavController()
+
+    fun handleNavigationEvent(screen: Screen) {
+        navController.navigate(screen)
+    }
 
     Scaffold(
         topBar = {
@@ -52,11 +60,22 @@ fun MainNavHost() {
         ) {
             composable<Screen.Main> {
                 setTitle(stringResource(R.string.main_title))
-                MainScreen(
-                    onNavigationEvent = { screen ->
-                        navController.navigate(screen)
-                    }
-                )
+                MainScreen(onNavigationEvent = ::handleNavigationEvent)
+            }
+
+            composable<Screen.Components> {
+                setTitle("Components")
+                ComponentCategoryScreen(onNavigationEvent = ::handleNavigationEvent)
+            }
+
+            composable<Screen.Animations> {
+                setTitle("Animations")
+                AnimationCategoryScreen(onNavigationEvent = ::handleNavigationEvent)
+            }
+
+            composable<Screen.Other> {
+                setTitle("Other")
+                OtherCategoryScreen(onNavigationEvent = ::handleNavigationEvent)
             }
 
             composable<Screen.ExpandCollapse> {
@@ -131,6 +150,11 @@ fun MainNavHost() {
             composable<Screen.BoxPositionSizeAnim> {
                 setTitle("Box Position Size")
                 BoxPositionSizeAnimScreen()
+            }
+
+            composable<Screen.ContainerTransform> {
+                setTitle("Container Transform")
+                ContainerTransformScreen()
             }
         }
     }
