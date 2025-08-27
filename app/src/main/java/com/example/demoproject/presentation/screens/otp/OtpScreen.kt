@@ -35,7 +35,7 @@ private const val VALID_OTP = "ABC123"
 
 @Composable
 fun OtpScreen() {
-    val inputState = rememberOtpInputState()
+    val inputState = rememberOtpInputState(2)
     val (isLoading, setIsLoading) = remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
 

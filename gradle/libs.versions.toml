@@ -1,15 +1,14 @@
 [versions]
 # Libraries
 activityCompose = "1.10.1"
-
+kotlinSerialization = "1.8.1"
 composeBom = "2025.04.01"
 coreKtx = "1.16.0"
 lifecycleRuntimeKtx = "2.8.7"
 navigationCompose = "2.8.9" # New navigation with data classes
-
-kotlinSerialization = "1.8.1"
-
 coil = "3.1.0"
+palette = "1.0.0"
+shimmer = "1.3.2"
 
 # Plugins
 agp = "8.9.0"
@@ -25,6 +24,10 @@ androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = 
 androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics"}
 androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-compose-animation-graphics = { group = "androidx.compose.animation", name = "animation-graphics" }
+compose-shimmer = { module = "com.valentinilk.shimmer:compose-shimmer", version.ref = "shimmer" }
+
+androidx-palette = { group = "androidx.palette", name = "palette", version.ref = "palette" }
 
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinSerialization" }

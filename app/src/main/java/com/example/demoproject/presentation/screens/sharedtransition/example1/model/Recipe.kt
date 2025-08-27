@@ -1,4 +1,4 @@
-package com.example.demoproject.presentation.screens.sharedtransition.model
+package com.example.demoproject.presentation.screens.sharedtransition.example1.model
 
 import androidx.annotation.DrawableRes
 import androidx.compose.ui.graphics.Color

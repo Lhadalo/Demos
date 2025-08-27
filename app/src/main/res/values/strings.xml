@@ -68,5 +68,6 @@
     <string name="info_permissions_not_granted">Permissions are not granted. Tap the button to request them.</string>
     <string name="button_request_permissions">Request the permissions</string>
     <string name="read_more">Read more</string>
+    <string name="shared_transition_navhost">Shared Transition Navigation</string>
 
 </resources>

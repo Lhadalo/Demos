@@ -1,4 +1,4 @@
-package com.example.demoproject.presentation.screens.sharedtransition
+package com.example.demoproject.presentation.screens.sharedtransition.example1
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -44,10 +44,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.demoproject.presentation.screens.sharedtransition.model.Recipe
-import com.example.demoproject.presentation.screens.sharedtransition.model.exampleRecipes
-import com.example.demoproject.presentation.screens.sharedtransition.utils.AnimatedImageWrapper
-import com.example.demoproject.presentation.screens.sharedtransition.utils.getForegroundContrastColor
+import com.example.demoproject.presentation.screens.sharedtransition.example1.model.Recipe
+import com.example.demoproject.presentation.screens.sharedtransition.example1.model.exampleRecipes
+import com.example.demoproject.presentation.screens.sharedtransition.example1.utils.AnimatedImageWrapper
+import com.example.demoproject.presentation.theme.getForegroundContrastColor
 import com.example.demoproject.presentation.theme.spacing
 import com.example.demoproject.presentation.theme.sugar
 import com.example.demoproject.presentation.theme.yellow

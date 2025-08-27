@@ -18,5 +18,10 @@ fun OtherCategoryScreen(onNavigationEvent: (Screen) -> Unit) {
             label = stringResource(R.string.permissions_handler),
             onClick = { onNavigationEvent(Screen.Permissions) }
         )
+        RowItem(
+            label = "HSL Color picker",
+            description = "Example of changing Hue, Saturation and Lightness on the fly",
+            onClick = { onNavigationEvent(Screen.HSLColorPicker) }
+        )
     }
 }

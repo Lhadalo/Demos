@@ -1,4 +1,4 @@
-package com.example.demoproject.presentation.screens.sharedtransition.utils
+package com.example.demoproject.presentation.screens.sharedtransition.example1.utils
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing

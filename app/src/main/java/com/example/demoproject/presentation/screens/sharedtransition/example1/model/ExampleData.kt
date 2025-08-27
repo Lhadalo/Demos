@@ -1,6 +1,5 @@
-package com.example.demoproject.presentation.screens.sharedtransition.model
+package com.example.demoproject.presentation.screens.sharedtransition.example1.model
 
-import androidx.compose.ui.graphics.Color
 import com.example.demoproject.R
 import com.example.demoproject.presentation.theme.green
 import com.example.demoproject.presentation.theme.honey

@@ -2,6 +2,7 @@ package com.example.demoproject.presentation.navigation
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,13 +23,15 @@ import com.example.demoproject.presentation.screens.categories.OtherCategoryScre
 import com.example.demoproject.presentation.screens.circularindicator.CircularIndicatorScreen
 import com.example.demoproject.presentation.screens.expandcollapse.ExpandCollapseScreen
 import com.example.demoproject.presentation.screens.fadingedge.FadingEdgeScreen
+import com.example.demoproject.presentation.screens.hslcolor.HSLColorPickerScreen
 import com.example.demoproject.presentation.screens.look_ahead_scope.LookAheadScreen
 import com.example.demoproject.presentation.screens.look_ahead_scope.versions.BoxPositionAnimScreen
 import com.example.demoproject.presentation.screens.look_ahead_scope.versions.BoxPositionSizeAnimScreen
 import com.example.demoproject.presentation.screens.look_ahead_scope.versions.ContainerTransformScreen
 import com.example.demoproject.presentation.screens.otp.OtpScreen
 import com.example.demoproject.presentation.screens.permission.PermissionsScreen
-import com.example.demoproject.presentation.screens.sharedtransition.SharedTransitionScreen
+import com.example.demoproject.presentation.screens.sharedtransition.example1.SharedTransitionScreen
+import com.example.demoproject.presentation.screens.sharedtransition.example2.SharedTransitionNavHost
 import com.example.demoproject.presentation.screens.strikethrough.StrikeThroughTextScreen
 import com.example.demoproject.presentation.screens.swipedismiss.SwipeToDismissScreen
 
@@ -108,6 +111,11 @@ fun MainNavHost() {
                 SharedTransitionScreen()
             }
 
+            composable<Screen.SharedTransitionNavHost> {
+                setTitle(stringResource(R.string.shared_transition_navhost))
+                SharedTransitionNavHost()
+            }
+
             composable<Screen.AnimatedDialog> {
                 setTitle(stringResource(R.string.main_animated_dialog))
                 AnimatedDialogScreen()
@@ -155,6 +163,11 @@ fun MainNavHost() {
             composable<Screen.ContainerTransform> {
                 setTitle("Container Transform")
                 ContainerTransformScreen()
+            }
+
+            composable<Screen.HSLColorPicker> {
+                setTitle("HSL Color")
+                HSLColorPickerScreen()
             }
         }
     }

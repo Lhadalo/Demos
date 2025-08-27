@@ -15,6 +15,10 @@ fun AnimationCategoryScreen(onNavigationEvent: (Screen) -> Unit) {
             onClick = { onNavigationEvent(Screen.SharedTransition) }
         )
         RowItem(
+            label = stringResource(R.string.shared_transition_navhost),
+            onClick = { onNavigationEvent(Screen.SharedTransitionNavHost) }
+        )
+        RowItem(
             label = stringResource(R.string.main_animated_dialog),
             onClick = { onNavigationEvent(Screen.AnimatedDialog) }
         )

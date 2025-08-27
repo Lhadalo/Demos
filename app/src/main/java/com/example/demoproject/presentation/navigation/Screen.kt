@@ -37,6 +37,9 @@ sealed interface Screen {
     data object SharedTransition : Screen
 
     @Serializable
+    data object SharedTransitionNavHost : Screen
+
+    @Serializable
     data object AnimatedDialog : Screen
 
     @Serializable
@@ -59,4 +62,10 @@ sealed interface Screen {
 
     @Serializable
     data object ContainerTransform : Screen
+
+    @Serializable
+    data object HSLColorPicker : Screen
+
+    @Serializable
+    data object Connectivity : Screen
 }

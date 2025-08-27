@@ -1,6 +1,9 @@
 package com.example.demoproject.presentation.theme
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import kotlin.math.max
+import kotlin.math.min
 
 val Purple80 = Color(0xFFD0BCFF)
 val PurpleGrey80 = Color(0xFFCCC2DC)
@@ -30,3 +33,16 @@ val red = Color(0xffCF252F);
 val PLCodingGreen = Color(0xff00f15e)
 val PLCodingLightGray = Color(0xff262626)
 val PLCodingGray = Color(0xff1c1c1c)
+
+fun getForegroundContrastColor(background: Color): Color {
+    val contrast = calculateContrastRatio(Color.Black, background)
+    return if (contrast < 10) white else text
+}
+
+fun calculateContrastRatio(foreground: Color, background: Color): Float {
+    val foregroundLuminance = foreground.luminance() + 0.05f
+    val backgroundLuminance = background.luminance() + 0.05f
+
+    return max(foregroundLuminance, backgroundLuminance) /
+            min(foregroundLuminance, backgroundLuminance)
+}

@@ -51,4 +51,5 @@
     <string name="info_permissions_not_granted">Behörigheter har inte beviljats. Klicka på knappen för att begära dem.</string>
     <string name="button_request_permissions">Begär behörigheter</string>
     <string name="read_more">Läs mer</string>
+    <string name="shared_transition_navhost">Delad övergång navigation</string>
 </resources>
