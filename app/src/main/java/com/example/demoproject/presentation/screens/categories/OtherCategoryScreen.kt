@@ -23,5 +23,9 @@ fun OtherCategoryScreen(onNavigationEvent: (Screen) -> Unit) {
             description = "Example of changing Hue, Saturation and Lightness on the fly",
             onClick = { onNavigationEvent(Screen.HSLColorPicker) }
         )
+        RowItem(
+            label = "Connectivity",
+            onClick = { onNavigationEvent(Screen.Connectivity) }
+        )
     }
 }

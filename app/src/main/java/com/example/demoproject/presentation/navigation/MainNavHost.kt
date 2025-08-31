@@ -21,6 +21,7 @@ import com.example.demoproject.presentation.screens.categories.AnimationCategory
 import com.example.demoproject.presentation.screens.categories.ComponentCategoryScreen
 import com.example.demoproject.presentation.screens.categories.OtherCategoryScreen
 import com.example.demoproject.presentation.screens.circularindicator.CircularIndicatorScreen
+import com.example.demoproject.presentation.screens.connectivity.ConnectivityScreen
 import com.example.demoproject.presentation.screens.expandcollapse.ExpandCollapseScreen
 import com.example.demoproject.presentation.screens.fadingedge.FadingEdgeScreen
 import com.example.demoproject.presentation.screens.hslcolor.HSLColorPickerScreen
@@ -168,6 +169,11 @@ fun MainNavHost() {
             composable<Screen.HSLColorPicker> {
                 setTitle("HSL Color")
                 HSLColorPickerScreen()
+            }
+
+            composable<Screen.Connectivity> {
+                setTitle("Connectivity")
+                ConnectivityScreen()
             }
         }
     }
