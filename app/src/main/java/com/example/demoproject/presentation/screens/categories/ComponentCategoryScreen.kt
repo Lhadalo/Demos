@@ -1,5 +1,6 @@
 package com.example.demoproject.presentation.screens.categories
 
+import android.R.attr.onClick
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -12,27 +13,38 @@ fun ComponentCategoryScreen(onNavigationEvent: (Screen) -> Unit) {
     Column {
         RowItem(
             label = stringResource(R.string.main_expand_collapse),
+            description = "Simple example of how to provide a expand/collapse component.",
             onClick = { onNavigationEvent(Screen.ExpandCollapse) }
         )
         RowItem(
             label = stringResource(R.string.main_strike_through),
+            description = "Example of how to create a strike through text upon selection.",
             onClick = { onNavigationEvent(Screen.StrikeThrough) }
         )
         RowItem(
             label = stringResource(R.string.main_circular_indicator),
+            description = "Circular indicator that animates the percentage of current/max value.",
             onClick = { onNavigationEvent(Screen.CircularIndicator) }
         )
         RowItem(
             label = stringResource(R.string.main_swipe_to_dismiss),
+            description = "Solution for providing swipe to dismiss on a list of items.",
             onClick = { onNavigationEvent(Screen.SwipeToDismiss) }
         )
         RowItem(
             label = stringResource(R.string.main_card_ui),
+            description = "Fun example of how a flexible payment card can be represented in Compose.",
             onClick = { onNavigationEvent(Screen.CardUI) }
         )
         RowItem(
             label = stringResource(R.string.main_otp_textfield),
+            description = "A flexible component for rendering one time passwords. Holds a number of textfields that work together.",
             onClick = { onNavigationEvent(Screen.OTPTextField) }
+        )
+        RowItem(
+            label = stringResource(R.string.main_fading_edge),
+            description = "Simple example of how to make fading edge effect when scrolling.",
+            onClick = { onNavigationEvent(Screen.FadingEdge) }
         )
     }
 }

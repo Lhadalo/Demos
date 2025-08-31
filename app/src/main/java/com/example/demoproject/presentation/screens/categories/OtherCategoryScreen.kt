@@ -11,11 +11,8 @@ import com.example.demoproject.presentation.navigation.Screen
 fun OtherCategoryScreen(onNavigationEvent: (Screen) -> Unit) {
     Column {
         RowItem(
-            label = stringResource(R.string.main_fading_edge),
-            onClick = { onNavigationEvent(Screen.FadingEdge) }
-        )
-        RowItem(
             label = stringResource(R.string.permissions_handler),
+            description = "Handler for requesting permission a bit easier than the built in API",
             onClick = { onNavigationEvent(Screen.Permissions) }
         )
         RowItem(
@@ -25,6 +22,7 @@ fun OtherCategoryScreen(onNavigationEvent: (Screen) -> Unit) {
         )
         RowItem(
             label = "Connectivity",
+            description = "Example of a way to monitor network connectivity",
             onClick = { onNavigationEvent(Screen.Connectivity) }
         )
     }
