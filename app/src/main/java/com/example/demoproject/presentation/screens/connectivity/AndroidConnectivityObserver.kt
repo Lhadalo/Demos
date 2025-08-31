@@ -9,9 +9,7 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 
-class AndroidConnectivityObserver(
-    private val context: Context
-) : ConnectivityObserver {
+class AndroidConnectivityObserver(context: Context) : ConnectivityObserver {
     private val connectivityManager = context.getSystemService<ConnectivityManager>()!!
 
     override val isConnected: Flow<Boolean>
@@ -37,7 +35,6 @@ class AndroidConnectivityObserver(
                     super.onLost(network)
                     trySend(false)
                 }
-
 
                 override fun onAvailable(network: Network) {
                     super.onAvailable(network)

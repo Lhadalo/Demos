@@ -78,5 +78,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
 
+    implementation(libs.koin.compose)
+
     debugImplementation(libs.androidx.ui.tooling)
 }

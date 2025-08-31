@@ -1,4 +1,4 @@
-package com.example.demoproject
+package com.example.demoproject.presentation
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import com.example.demoproject.presentation.navigation.MainNavHost
-import com.example.demoproject.presentation.screens.customappbar.CustomAppBarScreen
 import com.example.demoproject.presentation.theme.DemoProjectTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,7 +19,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             DemoProjectTheme {
                 Box(
-                    Modifier
+                    Modifier.Companion
                         .fillMaxSize()
                         .background(MaterialTheme.colorScheme.background),
                     content = { MainNavHost() }
