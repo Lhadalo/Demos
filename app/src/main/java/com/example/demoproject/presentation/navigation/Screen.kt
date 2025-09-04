@@ -43,6 +43,9 @@ sealed interface Screen {
     data object AnimatedDialog : Screen
 
     @Serializable
+    data object AnimatedBottomSheet : Screen
+
+    @Serializable
     data object AnimatedArrow : Screen
 
     @Serializable

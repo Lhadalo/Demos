@@ -15,6 +15,7 @@ import com.example.demoproject.R
 import com.example.demoproject.presentation.components.DemoTopBar
 import com.example.demoproject.presentation.screens.MainScreen
 import com.example.demoproject.presentation.screens.animatedarrow.AnimatedArrowScreen
+import com.example.demoproject.presentation.screens.animatedbottomsheet.AnimatedBottomSheetScreen
 import com.example.demoproject.presentation.screens.animateddialog.AnimatedDialogScreen
 import com.example.demoproject.presentation.screens.cardui.CardUIScreen
 import com.example.demoproject.presentation.screens.categories.AnimationCategoryScreen
@@ -120,6 +121,11 @@ fun MainNavHost() {
             composable<Screen.AnimatedDialog> {
                 setTitle(stringResource(R.string.main_animated_dialog))
                 AnimatedDialogScreen()
+            }
+
+            composable<Screen.AnimatedBottomSheet> {
+                setTitle("Animated Bottom Sheet")
+                AnimatedBottomSheetScreen()
             }
 
             composable<Screen.AnimatedArrow> {

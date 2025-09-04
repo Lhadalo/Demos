@@ -23,6 +23,10 @@ fun AnimationCategoryScreen(onNavigationEvent: (Screen) -> Unit) {
             onClick = { onNavigationEvent(Screen.AnimatedDialog) }
         )
         RowItem(
+            label = "Animated Bottom Sheet",
+            onClick = { onNavigationEvent(Screen.AnimatedBottomSheet) }
+        )
+        RowItem(
             label = stringResource(R.string.main_animated_arrow),
             onClick = { onNavigationEvent(Screen.AnimatedArrow) }
         )
