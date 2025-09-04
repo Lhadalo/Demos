@@ -2,6 +2,8 @@
 
 package com.example.demoproject.presentation.screens.animatedbottomsheet
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,35 +20,72 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.demoproject.presentation.theme.DemoProjectTheme
 
-@Composable
-fun AnimatedBottomSheetScreen() {
-    val isPresentingBottomSheet = remember { mutableStateOf(false) }
-
-    AnimatedBottomSheetScreenContent(
-        isPresentingSheet = isPresentingBottomSheet.value,
-        onShowButtonSheetClick = { isPresentingBottomSheet.value = true },
-        onDismissRequest = { isPresentingBottomSheet.value = false }
-    )
+sealed interface SheetContent {
+    data object Primary : SheetContent
+    data object Secondary : SheetContent
 }
 
 @Composable
-private fun AnimatedBottomSheetScreenContent(
-    isPresentingSheet: Boolean,
-    onShowButtonSheetClick: () -> Unit,
-    onDismissRequest: () -> Unit
-) {
+fun AnimatedBottomSheetScreen() {
+    val isPresentingBottomSheet = remember { mutableStateOf(false) }
+    val sheetContentState = remember { mutableStateOf<SheetContent?>(null) }
+
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Button(onClick = onShowButtonSheetClick) {
-            Text("Animated Bottom Sheet")
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Button(onClick = { isPresentingBottomSheet.value = true }) {
+                Text("Simple Bottom Sheet")
+            }
+            Button(onClick = { sheetContentState.value = SheetContent.Primary }) {
+                Text("Data Bottom Sheet")
+            }
         }
 
         AnimatedBottomSheet(
-            isVisible = isPresentingSheet,
-            onDismissRequest = onDismissRequest
+            isVisible = isPresentingBottomSheet.value,
+            onDismissRequest = { isPresentingBottomSheet.value = false }
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text("This is sheet!")
-                Button(onDismissRequest) {
+                Button(onClick = { isPresentingBottomSheet.value = false }) {
+                    Text("Close")
+                }
+            }
+        }
+
+        AnimatedBottomSheet(
+            value = sheetContentState.value,
+            onDismissRequest = { sheetContentState.value = null }
+        ) { sheetContent ->
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                AnimatedContent(sheetContent) {
+                    when (it) {
+                        SheetContent.Primary -> {
+                            Column {
+                                Text("Primary")
+                                Button(onClick = {
+                                    sheetContentState.value = SheetContent.Secondary
+                                }) {
+                                    Text("Show Secondary")
+                                }
+                            }
+                        }
+                        SheetContent.Secondary -> {
+                            Column {
+                                Text("Secondary")
+                                Text("Description")
+                                Button(onClick = {
+                                    sheetContentState.value = SheetContent.Primary
+                                }) {
+                                    Text("Show Primary")
+                                }
+                            }
+                        }
+                    }
+                }
+                Button(onClick = { sheetContentState.value = null }) {
                     Text("Close")
                 }
             }
@@ -58,10 +97,6 @@ private fun AnimatedBottomSheetScreenContent(
 @Composable
 private fun AnimatedBottomSheetScreenPreview() {
     DemoProjectTheme {
-        AnimatedBottomSheetScreenContent(
-            isPresentingSheet = false,
-            onShowButtonSheetClick = {},
-            onDismissRequest = {}
-        )
+        AnimatedBottomSheetScreen()
     }
 }
