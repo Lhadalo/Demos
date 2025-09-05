@@ -21,6 +21,14 @@
     <string name="main_animated_arrow">Animated Arrow</string>
     <string name="main_header">Demos</string>
     <string name="main_title">Demos</string>
+    <string name="main_animated_bottom_sheet">Animated Bottom Sheet</string>
+    <string name="main_look_ahead">Look Ahead</string>
+    <string name="main_box_position">Box Position</string>
+    <string name="main_box_position_size">Box Position Size</string>
+    <string name="main_container_transform">Container Transform</string>
+    <string name="main_permissions">Permissions</string>
+    <string name="main_hsl_color">HSL Color</string>
+    <string name="main_connectivity">Connectivity</string>
 
     <!-- Common texts -->
     <string name="common_collapse">Collapse</string>
@@ -69,5 +77,6 @@
     <string name="button_request_permissions">Request the permissions</string>
     <string name="read_more">Read more</string>
     <string name="shared_transition_navhost">Shared Transition Navigation</string>
+    <string name="main_pull_to_refresh">Pull to refresh</string>
 
 </resources>

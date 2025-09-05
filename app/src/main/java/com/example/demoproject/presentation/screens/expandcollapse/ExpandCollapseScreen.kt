@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Icon
@@ -19,9 +20,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.demoproject.R
 import com.example.demoproject.presentation.theme.spacing
 
@@ -46,23 +49,22 @@ private fun Header(
     isExpanded: Boolean,
     onHeaderClicked: () -> Unit
 ) {
-    val rotationDegree = if (isExpanded) 180f else 0f
     val rotationDegreeAnim by animateFloatAsState(
         targetValue = if (isExpanded) 180f else 0f,
         label = "Rotation Degree"
     )
-
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
             .clickable { onHeaderClicked() }
             .padding(vertical = MaterialTheme.spacing.small)
     ) {
         Text(
             text =
-            if (isExpanded) stringResource(R.string.common_collapse)
-            else stringResource(R.string.common_expand),
+                if (isExpanded) stringResource(R.string.common_collapse)
+                else stringResource(R.string.common_expand),
             style = MaterialTheme.typography.titleMedium
         )
         Icon(

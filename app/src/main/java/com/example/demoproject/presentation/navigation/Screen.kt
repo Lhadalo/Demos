@@ -1,8 +1,9 @@
 package com.example.demoproject.presentation.navigation
 
+import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
-sealed interface Screen {
+sealed interface Screen : NavKey {
     @Serializable
     data object Main : Screen
 
@@ -26,6 +27,9 @@ sealed interface Screen {
 
     @Serializable
     data object SwipeToDismiss : Screen
+
+    @Serializable
+    data object PullToRefresh : Screen
 
     @Serializable
     data object FadingEdge : Screen

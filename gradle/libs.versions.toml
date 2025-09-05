@@ -1,20 +1,22 @@
 [versions]
 # Libraries
 activityCompose = "1.10.1"
-kotlinSerialization = "1.8.1"
-composeBom = "2025.04.01"
-coreKtx = "1.16.0"
-lifecycleRuntimeKtx = "2.8.7"
-navigationCompose = "2.8.9" # New navigation with data classes
-coil = "3.1.0"
+kotlinSerialization = "1.9.0"
+composeBom = "2025.08.01"
+coreKtx = "1.17.0"
+lifecycleRuntimeKtx = "2.9.3"
+navigationCompose = "2.9.3" # New navigation with data classes
+coil = "3.3.0"
 palette = "1.0.0"
-shimmer = "1.3.2"
+shimmer = "1.3.3"
 koin = "4.1.0"
+nav3Core = "1.0.0-alpha08"
+lifecycleViewmodelNav3 = "1.0.0-alpha04"
 
 # Plugins
-agp = "8.9.0"
-kotlin = "2.0.0"
-uiTooling = "1.8.0"
+agp = "8.12.2"
+kotlin = "2.2.10"
+uiTooling = "1.9.0"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
@@ -40,6 +42,13 @@ coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version
 
 # Koin
 koin-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koin" }
+
+# Core Navigation 3 libraries
+androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "nav3Core" }
+androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "nav3Core" }
+
+# ViewModel integration
+androidx-navigation3-viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycleViewmodelNav3" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp"}

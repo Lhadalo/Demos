@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
-import com.example.demoproject.presentation.navigation.MainNavHost
+import com.example.demoproject.presentation.navigation.MainNavDisplay
 import com.example.demoproject.presentation.theme.DemoProjectTheme
 
 class MainActivity : ComponentActivity() {
@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
                     Modifier.Companion
                         .fillMaxSize()
                         .background(MaterialTheme.colorScheme.background),
-                    content = { MainNavHost() }
+                    content = { MainNavDisplay() }
                 )
             }
         }

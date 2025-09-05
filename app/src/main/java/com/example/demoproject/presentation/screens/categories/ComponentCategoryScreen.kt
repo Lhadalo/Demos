@@ -1,6 +1,5 @@
 package com.example.demoproject.presentation.screens.categories
 
-import android.R.attr.onClick
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -30,6 +29,11 @@ fun ComponentCategoryScreen(onNavigationEvent: (Screen) -> Unit) {
             label = stringResource(R.string.main_swipe_to_dismiss),
             description = "Solution for providing swipe to dismiss on a list of items.",
             onClick = { onNavigationEvent(Screen.SwipeToDismiss) }
+        )
+        RowItem(
+            label = "Pull to refresh",
+            description = "A custom version of pull to refresh",
+            onClick = { onNavigationEvent(Screen.PullToRefresh) }
         )
         RowItem(
             label = stringResource(R.string.main_card_ui),

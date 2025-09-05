@@ -15,33 +15,33 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
 import com.example.demoproject.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DemoTopBar(
     title: String,
-    navController: NavHostController,
+    canNavigateUp: Boolean = true,
+    onNavClick: () -> Unit
 ) {
+    /*
     var canNavigateBack by remember { mutableStateOf(true) }
     navController.addOnDestinationChangedListener { controller, _, _ ->
         canNavigateBack = controller.previousBackStackEntry != null
     }
+     */
 
+    val context = LocalContext.current
     Surface(tonalElevation = 4.dp) {
         TopAppBar(
             title = { Text(text = title) },
             actions = {
-                IconButton(onClick = { openLanguageSettings(navController.context) }) {
+                IconButton(onClick = { openLanguageSettings(context) }) {
                     Icon(
                         imageVector = ImageVector.vectorResource(R.drawable.baseline_language_24),
                         contentDescription = stringResource(R.string.content_desc_settings)
@@ -49,8 +49,8 @@ fun DemoTopBar(
                 }
             },
             navigationIcon = {
-                if (canNavigateBack) {
-                    IconButton(onClick = { navController.navigateUp() }) {
+                if (canNavigateUp) {
+                    IconButton(onClick = onNavClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Default.ArrowBack,
                             contentDescription = "Go back"

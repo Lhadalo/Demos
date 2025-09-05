@@ -9,12 +9,12 @@ plugins {
 
 android {
     namespace = "com.example.demoproject"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.demoproject"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -79,6 +79,10 @@ dependencies {
     implementation(libs.coil.network.okhttp)
 
     implementation(libs.koin.compose)
+
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.navigation3.viewmodel)
 
     debugImplementation(libs.androidx.ui.tooling)
 }
