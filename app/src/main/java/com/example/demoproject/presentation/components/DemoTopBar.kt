@@ -6,6 +6,9 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -15,6 +18,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -26,16 +31,9 @@ import com.example.demoproject.R
 @Composable
 fun DemoTopBar(
     title: String,
-    canNavigateUp: Boolean = true,
+    canNavigateUp: Boolean,
     onNavClick: () -> Unit
 ) {
-    /*
-    var canNavigateBack by remember { mutableStateOf(true) }
-    navController.addOnDestinationChangedListener { controller, _, _ ->
-        canNavigateBack = controller.previousBackStackEntry != null
-    }
-     */
-
     val context = LocalContext.current
     Surface(tonalElevation = 4.dp) {
         TopAppBar(
@@ -49,12 +47,17 @@ fun DemoTopBar(
                 }
             },
             navigationIcon = {
-                if (canNavigateUp) {
-                    IconButton(onClick = onNavClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                            contentDescription = "Go back"
-                        )
+                Row(
+                    modifier = Modifier.fillMaxHeight(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    AnimatedVisibility(canNavigateUp) {
+                        IconButton(onClick = onNavClick) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Default.ArrowBack,
+                                contentDescription = "Go back"
+                            )
+                        }
                     }
                 }
             }
