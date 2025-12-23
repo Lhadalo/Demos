@@ -78,5 +78,10 @@
     <string name="read_more">Read more</string>
     <string name="shared_transition_navhost">Shared Transition Navigation</string>
     <string name="main_pull_to_refresh">Pull to refresh</string>
+    <string name="we_are_connected">We are connected</string>
+    <string name="we_are_disconnected">We are disconnected</string>
+    <string name="connectivity_description">Example of a way to monitor network connectivity</string>
+    <string name="hsl_description">Example of changing Hue, Saturation and Lightness on the fly</string>
+    <string name="system_settings">System Settings</string>
 
 </resources>

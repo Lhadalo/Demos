@@ -1,19 +1,24 @@
 package com.example.demoproject.presentation.screens.categories
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.demoproject.R
 import com.example.demoproject.presentation.components.RowItem
-import com.example.demoproject.presentation.navigation.Screen
+import com.example.demoproject.navigation.Screen
 
 @Composable
 fun ComponentCategoryScreen(onNavigationEvent: (Screen) -> Unit) {
-    Column {
+    val scrollState = rememberScrollState()
+
+    Column(modifier = Modifier.verticalScroll(scrollState)) {
         RowItem(
-            label = stringResource(R.string.main_expand_collapse),
-            description = "Simple example of how to provide a expand/collapse component.",
-            onClick = { onNavigationEvent(Screen.ExpandCollapse) }
+            label = "Disclosure Item",
+            description = "Simple component for show/hide content",
+            onClick = { onNavigationEvent(Screen.Disclosure) }
         )
         RowItem(
             label = stringResource(R.string.main_strike_through),

@@ -1,7 +1,6 @@
 package com.example.demoproject.presentation.screens.swipedismiss.components
 
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.rememberSwipeToDismissBoxState
@@ -17,7 +16,9 @@ fun SwipeableItem(
     swipeToStartConfig: SwipeConfig = SwipeConfig.Default,
     content: @Composable RowScope.() -> Unit,
 ) {
+    val threshold = rememberPositionalThreshold(defaultConfig.triggerThreshold)
     val dismissState = rememberSwipeToDismissBoxState(
+        positionalThreshold = { threshold },
         confirmValueChange = { value ->
             when (value) {
                 SwipeToDismissBoxValue.EndToStart -> {
@@ -27,7 +28,6 @@ fun SwipeableItem(
                     }
                     removeItem
                 }
-
                 SwipeToDismissBoxValue.StartToEnd -> {
                     val removeItem = swipeToEndConfig.removeItem
                     if (!removeItem) {
@@ -35,7 +35,6 @@ fun SwipeableItem(
                     }
                     removeItem
                 }
-
                 else -> false
             }
         }
@@ -47,7 +46,8 @@ fun SwipeableItem(
             if (dismissState.currentValue == SwipeToDismissBoxValue.StartToEnd) {
                 swipeToEndConfig.onAction()
             }
-        } else if (swipeToStartConfig.removeItem) {
+        }
+        if (swipeToStartConfig.removeItem) {
             if (dismissState.currentValue == SwipeToDismissBoxValue.EndToStart) {
                 swipeToStartConfig.onAction()
             }
@@ -56,19 +56,17 @@ fun SwipeableItem(
 
     SwipeToDismissBox(
         state = dismissState,
+        modifier = modifier,
         backgroundContent = {
             DismissBackground(
-                dismissState,
+                state = dismissState,
                 defaultConfig = defaultConfig,
                 dismissToEndConfig = swipeToEndConfig,
                 dismissToStartConfig = swipeToStartConfig
             )
         },
-        content = {
-            content()
-        },
         enableDismissFromEndToStart = swipeToStartConfig.enabled,
         enableDismissFromStartToEnd = swipeToEndConfig.enabled,
-        modifier = modifier
+        content = content
     )
 }

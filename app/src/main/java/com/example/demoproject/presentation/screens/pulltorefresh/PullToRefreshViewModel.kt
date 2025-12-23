@@ -23,13 +23,19 @@ data class Item(
 }
 
 class PullToRefreshViewModel : ViewModel() {
-    private val initialItems = Array(100, init = { Item(randomNumber()) })
-
-    private val _items = mutableStateListOf(*initialItems)
+    private val _items = mutableStateListOf<Item>()
     val items: List<Item> = _items
 
-    var isLoading: Boolean by mutableStateOf(false)
+    var isLoading: Boolean by mutableStateOf(true)
         private set
+
+    init {
+        viewModelScope.launch {
+            delay(2.seconds)
+            _items.addAll(Array(100, init = { Item(randomNumber()) }))
+            isLoading = false
+        }
+    }
 
     fun refreshItems() {
         viewModelScope.launch {

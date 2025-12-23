@@ -1,4 +1,4 @@
-package com.example.demoproject.presentation.navigation
+package com.example.demoproject.navigation
 
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.padding
@@ -9,13 +9,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation3.runtime.entry
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.rememberSavedStateNavEntryDecorator
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import androidx.navigation3.ui.rememberSceneSetupNavEntryDecorator
 import com.example.demoproject.R
 import com.example.demoproject.presentation.components.DemoTopBar
+import com.example.demoproject.presentation.components.languagebottomsheet.LanguageBottomSheet
 import com.example.demoproject.presentation.screens.MainScreen
 import com.example.demoproject.presentation.screens.animatedarrow.AnimatedArrowScreen
 import com.example.demoproject.presentation.screens.animatedbottomsheet.AnimatedBottomSheetScreen
@@ -26,7 +26,7 @@ import com.example.demoproject.presentation.screens.categories.ComponentCategory
 import com.example.demoproject.presentation.screens.categories.OtherCategoryScreen
 import com.example.demoproject.presentation.screens.circularindicator.CircularIndicatorScreen
 import com.example.demoproject.presentation.screens.connectivity.ConnectivityScreen
-import com.example.demoproject.presentation.screens.expandcollapse.ExpandCollapseScreen
+import com.example.demoproject.presentation.screens.disclosure.DisclosureDemoScreen
 import com.example.demoproject.presentation.screens.fadingedge.FadingEdgeScreen
 import com.example.demoproject.presentation.screens.hslcolor.HSLColorPickerScreen
 import com.example.demoproject.presentation.screens.look_ahead_scope.LookAheadScreen
@@ -45,12 +45,22 @@ import com.example.demoproject.presentation.screens.swipedismiss.SwipeToDismissS
 fun MainNavDisplay() {
     val navViewModel = viewModel<NavigationViewModel>()
     val (title, setTitle) = remember { mutableStateOf("") }
+    val (isPresentingChangeLanguage, setIsPresentingChangeLanguage) = remember {
+        mutableStateOf(false)
+    }
+
+    LanguageBottomSheet(
+        isOpen = isPresentingChangeLanguage,
+        onDismissRequest = { setIsPresentingChangeLanguage(false) }
+    )
+
     Scaffold(
         topBar = {
             DemoTopBar(
                 title = title,
                 canNavigateUp = navViewModel.canNavigateBack,
-                onNavClick = { navViewModel.navigateBack() }
+                onNavClick = { navViewModel.navigateBack() },
+                onLanguageClick = { setIsPresentingChangeLanguage(true) }
             )
         }
     ) { innerPadding ->
@@ -67,8 +77,8 @@ fun MainNavDisplay() {
                 slidePopEnterTransition() togetherWith slidePopExitTransition()
             },
             entryDecorators = listOf(
-                rememberSceneSetupNavEntryDecorator(),
-                rememberSavedStateNavEntryDecorator()
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator()
             ),
             entryProvider = entryProvider {
                 // Main
@@ -89,9 +99,8 @@ fun MainNavDisplay() {
                     OtherCategoryScreen(onNavigationEvent = navViewModel::navigate)
                 }
                 // Components
-                entry<Screen.ExpandCollapse> {
-                    setTitle(stringResource(R.string.main_expand_collapse))
-                    ExpandCollapseScreen()
+                entry<Screen.Disclosure> {
+                    DisclosureDemoScreen()
                 }
                 entry<Screen.StrikeThrough> {
                     setTitle(stringResource(R.string.main_strike_through))

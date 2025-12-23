@@ -72,11 +72,10 @@ private fun PullToRefreshScreenContent(
                 .height((refreshState.distanceFraction * 100).roundToInt().dp)
         ) {
             if (isLoading) {
-                CircularProgressIndicator()
+                IndeterminateCircularProgressIndicator()
             } else {
-                CircularProgressIndicator(
-                    progress = { refreshState.distanceFraction },
-                    trackColor = Color.Transparent
+                DeterminateCircularProgressIndicator(
+                    progress = { refreshState.distanceFraction }
                 )
             }
         }

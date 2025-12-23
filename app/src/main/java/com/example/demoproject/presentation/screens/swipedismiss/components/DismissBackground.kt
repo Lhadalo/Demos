@@ -22,12 +22,12 @@ import androidx.compose.ui.unit.dp
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DismissBackground(
-    dismissState: SwipeToDismissBoxState,
+    state: SwipeToDismissBoxState,
     defaultConfig: DefaultConfig,
     dismissToEndConfig: SwipeConfig,
     dismissToStartConfig: SwipeConfig
 ) {
-    val direction = dismissState.dismissDirection
+    val direction = state.dismissDirection
     val alignment = remember(direction) {
         when (direction) {
             SwipeToDismissBoxValue.StartToEnd -> Alignment.CenterStart
@@ -45,7 +45,7 @@ fun DismissBackground(
     }
 
     val backgroundColor by animateColorAsState(
-        when (dismissState.targetValue) {
+        when (state.targetValue) {
             SwipeToDismissBoxValue.Settled -> defaultConfig.backgroundColor
             SwipeToDismissBoxValue.StartToEnd -> dismissToEndConfig.backgroundColor
             SwipeToDismissBoxValue.EndToStart -> dismissToStartConfig.backgroundColor
@@ -54,7 +54,7 @@ fun DismissBackground(
     )
 
     val iconTint by animateColorAsState(
-        when (dismissState.targetValue) {
+        when (state.targetValue) {
             SwipeToDismissBoxValue.StartToEnd -> dismissToEndConfig.iconTint
             SwipeToDismissBoxValue.EndToStart -> dismissToStartConfig.iconTint
             SwipeToDismissBoxValue.Settled -> defaultConfig.iconTint
@@ -63,17 +63,17 @@ fun DismissBackground(
     )
 
     val animatedScale by animateFloatAsState(
-        if (dismissState.targetValue == SwipeToDismissBoxValue.Settled) 1f else 1.25f,
+        if (state.targetValue == SwipeToDismissBoxValue.Settled) 1f else 1.25f,
         animationSpec = defaultConfig.iconAnimationSpec,
         label = "Icon Scale"
     )
 
     Box(
-        Modifier
+        contentAlignment = alignment,
+        modifier = Modifier
             .fillMaxSize()
             .background(backgroundColor)
-            .padding(horizontal = 16.dp),
-        contentAlignment = alignment
+            .padding(horizontal = 16.dp)
     ) {
         if (icon != null) {
             Icon(

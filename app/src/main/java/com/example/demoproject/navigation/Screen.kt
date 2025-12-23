@@ -1,4 +1,4 @@
-package com.example.demoproject.presentation.navigation
+package com.example.demoproject.navigation
 
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
@@ -8,7 +8,7 @@ sealed interface Screen : NavKey {
     data object Main : Screen
 
     @Serializable
-    data object ExpandCollapse : Screen
+    data object Disclosure : Screen
 
     @Serializable
     data object Components : Screen

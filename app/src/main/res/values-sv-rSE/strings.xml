@@ -61,4 +61,9 @@
     <string name="main_permissions">Rättigheter</string>
     <string name="main_hsl_color">HSL färg</string>
     <string name="main_connectivity">Anslutning</string>
+    <string name="we_are_connected">Vi är anlutna</string>
+    <string name="we_are_disconnected">Vi är inte anslutna</string>
+    <string name="connectivity_description">Exempel hur man kan monitorera internet anslutningen</string>
+    <string name="hsl_description">Exempel hur man han ändra Nyans, Mättnad och Ljus direkt</string>
+    <string name="system_settings">Systeminställningar</string>
 </resources>

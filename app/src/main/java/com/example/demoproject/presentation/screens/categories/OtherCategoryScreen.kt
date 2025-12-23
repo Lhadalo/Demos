@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.example.demoproject.R
 import com.example.demoproject.presentation.components.RowItem
-import com.example.demoproject.presentation.navigation.Screen
+import com.example.demoproject.navigation.Screen
 
 @Composable
 fun OtherCategoryScreen(onNavigationEvent: (Screen) -> Unit) {
@@ -16,13 +16,13 @@ fun OtherCategoryScreen(onNavigationEvent: (Screen) -> Unit) {
             onClick = { onNavigationEvent(Screen.Permissions) }
         )
         RowItem(
-            label = "HSL Color picker",
-            description = "Example of changing Hue, Saturation and Lightness on the fly",
+            label = stringResource(R.string.main_hsl_color),
+            description = stringResource(R.string.hsl_description),
             onClick = { onNavigationEvent(Screen.HSLColorPicker) }
         )
         RowItem(
-            label = "Connectivity",
-            description = "Example of a way to monitor network connectivity",
+            label = stringResource(R.string.main_connectivity),
+            description = stringResource(R.string.connectivity_description),
             onClick = { onNavigationEvent(Screen.Connectivity) }
         )
     }

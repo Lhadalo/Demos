@@ -9,9 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Done
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -21,11 +18,16 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.demoproject.R
 import com.example.demoproject.presentation.screens.swipedismiss.components.DefaultConfig
 import com.example.demoproject.presentation.screens.swipedismiss.components.SwipeConfig
 import com.example.demoproject.presentation.screens.swipedismiss.components.SwipeableItem
@@ -35,27 +37,24 @@ import com.example.demoproject.presentation.theme.spacing
 @Composable
 fun SwipeToDismissScreen() {
     val context = LocalContext.current
-    val emails = remember {
-        val sampleEmails = Email.getSampleEmails(context)
-        mutableStateListOf(*sampleEmails)
-    }
+    val emails = remember { mutableStateListOf(*Email.getSampleEmails(context)) }
 
     LazyColumn {
         items(emails, key = { it.id }) { email ->
             SwipeableItem(
                 defaultConfig = DefaultConfig(
-                    backgroundColor = MaterialTheme.colorScheme.background,
-                    iconAnimationSpec = tween(),
-                    iconTint = MaterialTheme.colorScheme.onSurface
+                    backgroundColor = Color.LightGray,
+                    iconTint = MaterialTheme.colorScheme.onSurface,
+                    triggerThreshold = 100.dp
                 ),
                 swipeToStartConfig = SwipeConfig(
-                    iconVector = Icons.Default.Delete,
+                    iconVector = ImageVector.vectorResource(R.drawable.delete),
                     backgroundColor = MaterialTheme.colorScheme.error,
                     iconTint = MaterialTheme.colorScheme.onError,
                     onAction = { emails.remove(email) }
                 ),
                 swipeToEndConfig = SwipeConfig(
-                    iconVector = Icons.Default.Done,
+                    iconVector = ImageVector.vectorResource(R.drawable.done_outline),
                     backgroundColor = MaterialTheme.colorScheme.primary,
                     iconTint = MaterialTheme.colorScheme.onPrimary,
                     removeItem = false,

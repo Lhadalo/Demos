@@ -14,9 +14,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.demoproject.R
 import com.example.demoproject.presentation.theme.getForegroundContrastColor
 import org.koin.androidx.compose.koinViewModel
 
@@ -29,9 +31,7 @@ fun ConnectivityScreen() {
 }
 
 @Composable
-private fun ConnectivityScreenContent(
-    isConnected: Boolean
-) {
+private fun ConnectivityScreenContent(isConnected: Boolean) {
     val backgroundColor = if (isConnected) Color.Green else Color.Red
     val foregroundColor = remember(backgroundColor) {
         getForegroundContrastColor(backgroundColor)
@@ -52,8 +52,8 @@ private fun ConnectivityScreenContent(
         ) {
             Text(
                 text =
-                    if (isConnected) "We are connected"
-                    else "We are disconnected",
+                    if (isConnected) stringResource(R.string.we_are_connected)
+                    else stringResource(R.string.we_are_disconnected),
                 color = foregroundColor
             )
         }

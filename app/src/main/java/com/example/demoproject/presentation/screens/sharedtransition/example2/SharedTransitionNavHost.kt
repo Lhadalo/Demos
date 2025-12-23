@@ -6,15 +6,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
+import androidx.compose.ui.platform.LocalContext
 import com.example.demoproject.presentation.screens.sharedtransition.example2.data.FakeDataProvider
 import com.example.demoproject.presentation.screens.sharedtransition.example2.model.AlbumWithColor
-import com.example.demoproject.presentation.screens.sharedtransition.example2.model.SharedTransitionScreen
-import com.example.demoproject.presentation.screens.sharedtransition.example2.screens.AlbumDetailScreen
-import com.example.demoproject.presentation.screens.sharedtransition.example2.screens.AlbumsScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -27,7 +21,7 @@ sealed interface AlbumsState {
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun SharedTransitionNavHost() {
-    val navController = rememberNavController()
+    val context = LocalContext.current
     val albumsState = remember { mutableStateOf<AlbumsState>(AlbumsState.Loading) }
 
     LaunchedEffect(Unit) {
@@ -35,14 +29,15 @@ fun SharedTransitionNavHost() {
         launch(Dispatchers.Default) {
             delay(3000)
             val albumsWithColor = FakeDataProvider.getAlbums()
-                .map { it.toAlbumWithColor(navController.context) }
+                .map { it.toAlbumWithColor(context) }
 
             albumsState.value = AlbumsState.Success(albumsWithColor)
         }
     }
 
     SharedTransitionLayout {
-        NavHost(
+        // TODO: Fix navigation 3 library
+        /*NavHost(
             navController = navController,
             startDestination = SharedTransitionScreen.Albums
         ) {
@@ -67,6 +62,6 @@ fun SharedTransitionNavHost() {
                     animatedVisibilityScope = this
                 )
             }
-        }
+        }*/
     }
 }

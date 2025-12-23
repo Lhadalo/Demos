@@ -3,7 +3,7 @@ package com.example.demoproject.presentation.screens.look_ahead_scope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import com.example.demoproject.presentation.components.RowItem
-import com.example.demoproject.presentation.navigation.Screen
+import com.example.demoproject.navigation.Screen
 
 @Composable
 fun LookAheadScreen(onNavigationEvent: (Screen) -> Unit) {

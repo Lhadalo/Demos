@@ -6,7 +6,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.example.demoproject.presentation.components.RowItem
-import com.example.demoproject.presentation.navigation.Screen
+import com.example.demoproject.navigation.Screen
 
 @Composable
 fun MainScreen(onNavigationEvent: (Screen) -> Unit) {

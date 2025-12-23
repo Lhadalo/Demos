@@ -1,4 +1,4 @@
-package com.example.demoproject.presentation.navigation
+package com.example.demoproject.navigation
 
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel

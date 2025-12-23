@@ -2,10 +2,13 @@ package com.example.demoproject.presentation.screens.swipedismiss.components
 
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.tween
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
 @Immutable
 data class DefaultConfig(
@@ -28,4 +31,10 @@ data class SwipeConfig(
     companion object {
         val Default: SwipeConfig = SwipeConfig(enabled = false)
     }
+}
+
+@Composable
+fun rememberPositionalThreshold(threshold: Dp?): Float {
+    val density = LocalDensity.current
+    return with(density) { threshold?.toPx() ?: 56.dp.toPx() }
 }

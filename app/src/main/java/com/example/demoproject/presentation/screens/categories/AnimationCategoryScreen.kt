@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.example.demoproject.R
 import com.example.demoproject.presentation.components.RowItem
-import com.example.demoproject.presentation.navigation.Screen
+import com.example.demoproject.navigation.Screen
 
 @Composable
 fun AnimationCategoryScreen(onNavigationEvent: (Screen) -> Unit) {
