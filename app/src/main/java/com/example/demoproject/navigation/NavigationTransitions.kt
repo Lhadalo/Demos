@@ -6,6 +6,8 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.navigation3.ui.NavDisplay
 
 const val defaultDuration = 350
 
@@ -59,4 +61,14 @@ fun <T> AnimatedContentTransitionScope<T>.slidePopExitTransition(): ExitTransiti
         towards = AnimatedContentTransitionScope.SlideDirection.End,
         animationSpec = tween(defaultDuration)
     ) + fadeOut()
+}
+
+fun fadeTransitionMetadata(): Map<String, Any> {
+    return NavDisplay.transitionSpec {
+        fadeIn() togetherWith fadeOut()
+    } + NavDisplay.popTransitionSpec {
+        fadeIn() togetherWith fadeOut()
+    } + NavDisplay.predictivePopTransitionSpec {
+        fadeIn() togetherWith fadeOut()
+    }
 }

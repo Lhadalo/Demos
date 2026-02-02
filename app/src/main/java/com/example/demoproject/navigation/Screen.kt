@@ -3,12 +3,10 @@ package com.example.demoproject.navigation
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
+@Serializable
 sealed interface Screen : NavKey {
     @Serializable
     data object Main : Screen
-
-    @Serializable
-    data object Disclosure : Screen
 
     @Serializable
     data object Components : Screen
@@ -18,6 +16,9 @@ sealed interface Screen : NavKey {
 
     @Serializable
     data object Other : Screen
+
+    @Serializable
+    data object Disclosure : Screen
 
     @Serializable
     data object StrikeThrough : Screen

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="nav_other">Övrigt</string>
     <string name="card_card_holder">korthållare</string>
     <string name="card_expires">Utgår</string>
     <string name="card_cvv">CVV</string>
@@ -66,4 +67,6 @@
     <string name="connectivity_description">Exempel hur man kan monitorera internet anslutningen</string>
     <string name="hsl_description">Exempel hur man han ändra Nyans, Mättnad och Ljus direkt</string>
     <string name="system_settings">Systeminställningar</string>
+    <string name="nav_components">Komponenter</string>
+    <string name="nav_animations">Animation</string>
 </resources>

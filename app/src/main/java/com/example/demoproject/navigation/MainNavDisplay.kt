@@ -14,16 +14,15 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.example.demoproject.R
-import com.example.demoproject.presentation.components.DemoTopBar
+import com.example.demoproject.presentation.components.topbar.DemoTopBar
 import com.example.demoproject.presentation.components.languagebottomsheet.LanguageBottomSheet
+import com.example.demoproject.presentation.components.navigationbar.DemoNavigationBar
+import com.example.demoproject.presentation.components.topbar.rememberTopBarTitle
 import com.example.demoproject.presentation.screens.MainScreen
 import com.example.demoproject.presentation.screens.animatedarrow.AnimatedArrowScreen
 import com.example.demoproject.presentation.screens.animatedbottomsheet.AnimatedBottomSheetScreen
 import com.example.demoproject.presentation.screens.animateddialog.AnimatedDialogScreen
 import com.example.demoproject.presentation.screens.cardui.CardUIScreen
-import com.example.demoproject.presentation.screens.categories.AnimationCategoryScreen
-import com.example.demoproject.presentation.screens.categories.ComponentCategoryScreen
-import com.example.demoproject.presentation.screens.categories.OtherCategoryScreen
 import com.example.demoproject.presentation.screens.circularindicator.CircularIndicatorScreen
 import com.example.demoproject.presentation.screens.connectivity.ConnectivityScreen
 import com.example.demoproject.presentation.screens.disclosure.DisclosureDemoScreen
@@ -62,10 +61,16 @@ fun MainNavDisplay() {
                 onNavClick = { navViewModel.navigateBack() },
                 onLanguageClick = { setIsPresentingChangeLanguage(true) }
             )
+        },
+        bottomBar = {
+            DemoNavigationBar(
+                currentKey = Screen.Components,
+                onNavigation = {}
+            )
         }
-    ) { innerPadding ->
+    ) { systemPadding ->
         NavDisplay(
-            modifier = Modifier.padding(innerPadding),
+            modifier = Modifier.padding(systemPadding),
             backStack = navViewModel.backStack,
             transitionSpec = {
                 slideEnterTransition() togetherWith slideExitTransition()
@@ -88,15 +93,15 @@ fun MainNavDisplay() {
                 }
                 entry<Screen.Components> {
                     setTitle("Components")
-                    ComponentCategoryScreen(onNavigationEvent = navViewModel::navigate)
+//                    ComponentCategoryScreen(onNavigationEvent = navViewModel::navigate)
                 }
                 entry<Screen.Animations> {
                     setTitle("Animations")
-                    AnimationCategoryScreen(onNavigationEvent = navViewModel::navigate)
+//                    AnimationCategoryScreen(onNavigationEvent = navViewModel::navigate)
                 }
                 entry<Screen.Other> {
                     setTitle("Other")
-                    OtherCategoryScreen(onNavigationEvent = navViewModel::navigate)
+//                    OtherCategoryScreen(onNavigationEvent = navViewModel::navigate)
                 }
                 // Components
                 entry<Screen.Disclosure> {

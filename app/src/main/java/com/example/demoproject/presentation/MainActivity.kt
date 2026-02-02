@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import com.example.demoproject.navigation.MainNavDisplay
+import com.example.demoproject.navigation.MainNavDisplay2
 import com.example.demoproject.presentation.theme.DemoProjectTheme
 import com.example.demoproject.presentation.tutorial.ListScreen
 
@@ -24,7 +25,7 @@ class MainActivity : AppCompatActivity() {
                     modifier = Modifier
                         .fillMaxSize()
                         .background(MaterialTheme.colorScheme.background),
-                    content = { MainNavDisplay() }
+                    content = { MainNavDisplay2() }
                 )
             }
         }
