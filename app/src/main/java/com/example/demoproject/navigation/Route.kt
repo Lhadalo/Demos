@@ -76,4 +76,7 @@ sealed interface Route : NavKey {
 
     @Serializable
     data object DragAndDropExample1 : Route
+
+    @Serializable
+    data object DragAndDropExample2 : Route
 }

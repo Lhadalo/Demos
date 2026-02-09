@@ -36,8 +36,12 @@ fun AnimationCategoryScreen(onNavigationEvent: (Route) -> Unit) {
             onClick = { onNavigationEvent(Route.LookAhead) }
         )
         RowItem(
-            label = "Drag & Drop",
+            label = "Drag & Drop Example 1",
             onClick = { onNavigationEvent(Route.DragAndDropExample1) }
+        )
+        RowItem(
+            label = "Drag & Drop Example 2",
+            onClick = { onNavigationEvent(Route.DragAndDropExample2) }
         )
     }
 }

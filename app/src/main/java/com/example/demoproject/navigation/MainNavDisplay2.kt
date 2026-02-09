@@ -28,6 +28,7 @@ import com.example.demoproject.presentation.screens.circularindicator.CircularIn
 import com.example.demoproject.presentation.screens.connectivity.ConnectivityScreen
 import com.example.demoproject.presentation.screens.disclosure.DisclosureDemoScreen
 import com.example.demoproject.presentation.screens.dragndrop.example1.DragAndDropExample1Screen
+import com.example.demoproject.presentation.screens.dragndrop.example2.DragAndDropExample2Screen
 import com.example.demoproject.presentation.screens.fadingedge.FadingEdgeScreen
 import com.example.demoproject.presentation.screens.hslcolor.HSLColorPickerScreen
 import com.example.demoproject.presentation.screens.look_ahead_scope.LookAheadScreen
@@ -188,6 +189,10 @@ fun MainNavDisplay2() {
                     entry<Route.DragAndDropExample1> {
                         setTitle("Drag & Drop")
                         DragAndDropExample1Screen()
+                    }
+                    entry<Route.DragAndDropExample2> {
+                        setTitle("Drag & Drop")
+                        DragAndDropExample2Screen()
                     }
                     // Other
                     entry<Route.Permissions> {
