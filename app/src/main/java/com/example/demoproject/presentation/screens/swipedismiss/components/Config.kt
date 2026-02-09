@@ -24,9 +24,7 @@ data class SwipeConfig(
     val iconVector: ImageVector? = null,
     val enabled: Boolean = true,
     val backgroundColor: Color = Color.Transparent,
-    val iconTint: Color = Color.Transparent,
-    val removeItem: Boolean = true,
-    val onAction: () -> Unit = {}
+    val iconTint: Color = Color.Transparent
 ) {
     companion object {
         val Default: SwipeConfig = SwipeConfig(enabled = false)

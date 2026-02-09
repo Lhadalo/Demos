@@ -1,7 +1,6 @@
 package com.example.demoproject.presentation.screens.swipedismiss
 
 import android.widget.Toast
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,26 +43,24 @@ fun SwipeToDismissScreen() {
             SwipeableItem(
                 defaultConfig = DefaultConfig(
                     backgroundColor = Color.LightGray,
-                    iconTint = MaterialTheme.colorScheme.onSurface,
-                    triggerThreshold = 100.dp
+                    iconTint = MaterialTheme.colorScheme.onSurface
                 ),
                 swipeToStartConfig = SwipeConfig(
                     iconVector = ImageVector.vectorResource(R.drawable.delete),
                     backgroundColor = MaterialTheme.colorScheme.error,
-                    iconTint = MaterialTheme.colorScheme.onError,
-                    onAction = { emails.remove(email) }
+                    iconTint = MaterialTheme.colorScheme.onError
                 ),
                 swipeToEndConfig = SwipeConfig(
                     iconVector = ImageVector.vectorResource(R.drawable.done_outline),
                     backgroundColor = MaterialTheme.colorScheme.primary,
-                    iconTint = MaterialTheme.colorScheme.onPrimary,
-                    removeItem = false,
-                    onAction = {
-                        val newEmail = email.copy(subject = "Changed")
-                        val index = emails.indexOfFirst { it.id == newEmail.id }
-                        emails[index] = newEmail
-                    }
+                    iconTint = MaterialTheme.colorScheme.onPrimary
                 ),
+                onActionEndToStart = {
+                    emails.remove(email)
+                },
+                onActionStartToEnd = {
+                    emails.remove(email)
+                },
                 modifier = Modifier.animateItem()
             ) {
                 ListItem(title = email.subject, subtitle = email.text)

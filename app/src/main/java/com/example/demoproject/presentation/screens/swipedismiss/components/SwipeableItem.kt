@@ -5,61 +5,44 @@ import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 
 @Composable
 fun SwipeableItem(
-    modifier: Modifier = Modifier,
     defaultConfig: DefaultConfig,
+    modifier: Modifier = Modifier,
     swipeToEndConfig: SwipeConfig = SwipeConfig.Default,
     swipeToStartConfig: SwipeConfig = SwipeConfig.Default,
+    onActionEndToStart: () -> Unit = {},
+    onActionStartToEnd: () -> Unit = {},
     content: @Composable RowScope.() -> Unit,
 ) {
     val threshold = rememberPositionalThreshold(defaultConfig.triggerThreshold)
-    val dismissState = rememberSwipeToDismissBoxState(
-        positionalThreshold = { threshold },
-        confirmValueChange = { value ->
-            when (value) {
-                SwipeToDismissBoxValue.EndToStart -> {
-                    val removeItem = swipeToStartConfig.removeItem
-                    if (!removeItem) {
-                        swipeToStartConfig.onAction()
-                    }
-                    removeItem
-                }
-                SwipeToDismissBoxValue.StartToEnd -> {
-                    val removeItem = swipeToEndConfig.removeItem
-                    if (!removeItem) {
-                        swipeToEndConfig.onAction()
-                    }
-                    removeItem
-                }
-                else -> false
-            }
-        }
+    val state = rememberSwipeToDismissBoxState(
+        positionalThreshold = { threshold } // Bug in API, does not work now.
     )
 
-    // Handle action if item is dismissed to edge
-    LaunchedEffect(key1 = dismissState.currentValue) {
-        if (swipeToEndConfig.removeItem) {
-            if (dismissState.currentValue == SwipeToDismissBoxValue.StartToEnd) {
-                swipeToEndConfig.onAction()
-            }
-        }
-        if (swipeToStartConfig.removeItem) {
-            if (dismissState.currentValue == SwipeToDismissBoxValue.EndToStart) {
-                swipeToStartConfig.onAction()
-            }
-        }
-    }
-
     SwipeToDismissBox(
-        state = dismissState,
+        state = state,
         modifier = modifier,
+        onDismiss = { value ->
+            when (value) {
+                SwipeToDismissBoxValue.EndToStart -> {
+                    onActionEndToStart()
+                }
+
+                SwipeToDismissBoxValue.StartToEnd -> {
+                    onActionStartToEnd()
+                }
+
+                SwipeToDismissBoxValue.Settled -> {
+                    // no action
+                }
+            }
+        },
         backgroundContent = {
             DismissBackground(
-                state = dismissState,
+                state = state,
                 defaultConfig = defaultConfig,
                 dismissToEndConfig = swipeToEndConfig,
                 dismissToStartConfig = swipeToStartConfig
