@@ -34,17 +34,56 @@ import com.example.demoproject.presentation.theme.DemoProjectTheme
 import com.example.demoproject.presentation.theme.spacing
 import com.example.demoproject.util.AppLogger
 
+data class Fruit(
+    val id: Int,
+    val name: String,
+    val emoji: String
+) {
+    companion object {
+        fun samples(): Array<Fruit> {
+            return arrayOf(
+                Fruit(
+                    id = 0,
+                    name = "Apple",
+                    emoji = "\uD83C\uDF4E"
+                ),
+                Fruit(
+                    id = 1,
+                    name = "Banana",
+                    emoji = "\uD83C\uDF4C"
+                ),
+                Fruit(
+                    id = 2,
+                    name = "Cherry",
+                    emoji = "\uD83C\uDF52"
+                ),
+                Fruit(
+                    id = 3,
+                    name = "Kiwi",
+                    emoji = "\uD83E\uDD5D"
+                ),
+                Fruit(
+                    id = 4,
+                    name = "Strawberry",
+                    emoji = "\uD83C\uDF53"
+                ),
+                Fruit(
+                    id = 5,
+                    name = "Ananas",
+                    emoji = "\uD83C\uDF4D"
+                ),
+            )
+        }
+    }
+}
+
 @Composable
 fun DragAndDropExample1Screen() {
-    val fruits = remember {
-        mutableStateListOf(
-            "Apple", "Banana", "Cherry", "Date", "Elderberry"
-        )
-    }
+    val fruits = remember { mutableStateListOf(*Fruit.samples()) }
     val listState = rememberLazyListState()
     val reorderState = rememberReorderState(
         items = fruits,
-        keySelector = { it },
+        keySelector = { it.id },
         listState = listState,
         onMove = { from, to ->
             AppLogger.testHej("[onMove] from=$from to=$to")
@@ -59,11 +98,12 @@ fun DragAndDropExample1Screen() {
         modifier = Modifier.fillMaxSize()
     ) {
         // Need to use the items count since the index is cached otherwise
-        items(fruits, key = { it }) { item ->
-            val isDragged = reorderState.draggedItemId == item
+        items(fruits, key = { it.id }) { fruit ->
+            val isDragged = reorderState.draggedItemId == fruit.id
 
-            SimpleListItem(
-                title = item,
+            SimpleFruitItem(
+                fruit = fruit,
+                state = reorderState,
                 modifier = Modifier
                     .fillMaxWidth()
                     .animateItem(
@@ -76,14 +116,17 @@ fun DragAndDropExample1Screen() {
                     .graphicsLayer {
                         translationY = if (isDragged) reorderState.draggedOffset else 0f
                     }
-                    .reorderable(reorderState, item)
             )
         }
     }
 }
 
 @Composable
-private fun SimpleListItem(title: String, modifier: Modifier = Modifier) {
+private fun SimpleFruitItem(
+    fruit: Fruit,
+    state: ReorderState<Fruit>,
+    modifier: Modifier = Modifier
+) {
     Card(
         modifier = modifier,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
@@ -98,10 +141,12 @@ private fun SimpleListItem(title: String, modifier: Modifier = Modifier) {
                     vertical = MaterialTheme.spacing.mediumLarge
                 )
         ) {
-            Text(text = title, style = MaterialTheme.typography.titleMedium)
+            Text(text = fruit.emoji, style = MaterialTheme.typography.headlineMedium)
+            Text(text = fruit.name, style = MaterialTheme.typography.titleMedium)
             Icon(
                 imageVector = ImageVector.vectorResource(R.drawable.outline_drag_handle_24),
-                contentDescription = "Drag Handle"
+                contentDescription = "Drag Handle",
+                modifier = Modifier.reorderable(state = state, id = fruit.id)
             )
         }
     }
