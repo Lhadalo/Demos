@@ -1,4 +1,4 @@
-package com.example.demoproject.presentation.screens.dragndrop.example1
+package com.example.demoproject.presentation.screens.dragndrop.example1.old
 
 import androidx.compose.foundation.lazy.LazyListItemInfo
 import androidx.compose.foundation.lazy.LazyListState
