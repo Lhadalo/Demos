@@ -1,6 +1,5 @@
 package com.example.demoproject.presentation.screens.sharedtransition.example2.screens
 
-import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.graphics.res.animatedVectorResource
@@ -41,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.example.demoproject.R
 import com.example.demoproject.presentation.screens.sharedtransition.example2.data.FakeDataProvider
 import com.example.demoproject.presentation.screens.sharedtransition.example2.model.AlbumColor
@@ -55,9 +55,9 @@ import com.example.demoproject.presentation.theme.animateOffsetWithFade
 fun SharedTransitionScope.AlbumDetailScreen(
     albumWithColor: AlbumWithColor, // Just for trying out
     onBackClicked: () -> Unit,
-    animatedVisibilityScope: AnimatedVisibilityScope,
     modifier: Modifier = Modifier
 ) {
+    val animatedVisibilityScope = LocalNavAnimatedContentScope.current
     val isPlaying = remember { mutableStateOf(false) }
     Box(
         modifier = modifier

@@ -1,8 +1,9 @@
 package com.example.demoproject.presentation.screens.sharedtransition.example2.model
 
+import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
-sealed interface SharedTransitionScreen {
+sealed interface SharedTransitionScreen : NavKey {
     @Serializable
     data object Albums : SharedTransitionScreen
 

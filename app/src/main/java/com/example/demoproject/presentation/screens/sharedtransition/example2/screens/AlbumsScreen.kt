@@ -3,7 +3,6 @@
 package com.example.demoproject.presentation.screens.sharedtransition.example2.screens
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
@@ -25,6 +24,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.example.demoproject.presentation.screens.sharedtransition.example2.AlbumsState
 import com.example.demoproject.presentation.screens.sharedtransition.example2.data.FakeDataProvider
 import com.example.demoproject.presentation.screens.sharedtransition.example2.model.Album
@@ -36,10 +36,10 @@ import com.example.demoproject.presentation.theme.shimmerable
 fun SharedTransitionScope.AlbumsScreen(
     state: AlbumsState,
     onAlbumClicked: (Album) -> Unit,
-    animatedVisibilityScope: AnimatedVisibilityScope,
     modifier: Modifier = Modifier
 ) {
     val placeholderAlbums = remember { FakeDataProvider.getAlbums() }
+    val animatedVisibilityScope = LocalNavAnimatedContentScope.current
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
@@ -59,6 +59,7 @@ fun SharedTransitionScope.AlbumsScreen(
                     )
                 }
             }
+
             is AlbumsState.Success -> {
                 items(state.albums, key = { it.album.id }) { item ->
                     AlbumItem(
@@ -87,7 +88,6 @@ private fun AlbumsScreenPreview() {
                 AlbumsScreen(
                     state = AlbumsState.Success(albums),
                     onAlbumClicked = {},
-                    animatedVisibilityScope = this
                 )
             }
         }
