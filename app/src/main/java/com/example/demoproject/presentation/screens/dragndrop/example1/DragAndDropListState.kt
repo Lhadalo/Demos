@@ -12,43 +12,39 @@ import androidx.compose.ui.geometry.Offset
 
 class DragAndDropListState(
     val lazyListState: LazyListState,
-    private val onMove: (from: Int, to: Int) -> Unit
+    private val onMove: (Int, Int) -> Unit
 ) {
-    private var initialDraggingItem by mutableStateOf<LazyListItemInfo?>(null)
+    private var draggingDistance by mutableFloatStateOf(0f)
+    private var initialDraggingElement by mutableStateOf<LazyListItemInfo?>(null)
     var currentIndexOfDraggedItem by mutableStateOf<Int?>(null)
+    private val initialOffsets: Pair<Int, Int>?
+        get() = initialDraggingElement?.let { Pair(it.offset, it.offsetEnd) }
+    val elementDisplacement: Float?
+        get() = currentIndexOfDraggedItem?.let {
+            lazyListState.getVisibleItemInfo(it)
+        }?.let { itemInfo ->
+            (initialDraggingElement?.offset ?: 0f).toFloat() + draggingDistance - itemInfo.offset
+        }
+    private val currentElement: LazyListItemInfo?
+        get() = currentIndexOfDraggedItem?.let {
+            lazyListState.getVisibleItemInfo(it)
+        }
 
-    // Getting the offset to the last item
-    private val LazyListItemInfo.offsetEnd: Int
-        get() = this.offset + this.size
-
-    // For determining which element we are dragging based on visible items
     fun onDragStart(offset: Offset) {
         lazyListState.layoutInfo.visibleItemsInfo
             .firstOrNull { item -> offset.y.toInt() in item.offset..item.offsetEnd }
             ?.also {
-                initialDraggingItem = it
+                initialDraggingElement = it
                 currentIndexOfDraggedItem = it.index
             }
     }
 
-    // Keeping track of distance of current item
-    private var draggingDistance by mutableFloatStateOf(0f)
-
-    // The initial offset of the current item
-    private val initialOffsets: Pair<Int, Int>?
-        get() = initialDraggingItem?.let { Pair(it.offset, it.offsetEnd) }
-
-    // Getting the current item based on index
-    private fun LazyListState.getVisibleItemInfo(itemIndex: Int): LazyListItemInfo? {
-        return this.layoutInfo.visibleItemsInfo.getOrNull(itemIndex - this.firstVisibleItemIndex)
+    fun onDragInterrupted() {
+        initialDraggingElement = null
+        currentIndexOfDraggedItem = null
+        draggingDistance = 0f
     }
 
-    private val currentDraggingItem: LazyListItemInfo?
-        get() = currentIndexOfDraggedItem?.let { index ->
-            lazyListState.getVisibleItemInfo(index)
-        }
-
-    // Setting the distance the current item is dragged based on offset
     fun onDrag(offset: Offset) {
         draggingDistance += offset.y
 
@@ -56,29 +52,53 @@ class DragAndDropListState(
             val startOffset = top.toFloat() + draggingDistance
             val endOffset = bottom.toFloat() + draggingDistance
 
-            currentDraggingItem?.let { current ->
+            currentElement?.let { current ->
                 lazyListState.layoutInfo.visibleItemsInfo
-                    .filterNot { itemInfo ->
-                        itemInfo.offsetEnd < startOffset
-                                || itemInfo.offset > endOffset
-                                || current.index == itemInfo.index
+                    .filterNot { item ->
+                        item.offsetEnd < startOffset || item.offset > endOffset || current.index == item.index
                     }
-                    .firstOrNull { itemInfo ->
+                    .firstOrNull { item ->
                         val delta = startOffset - current.offset
                         when {
-                            delta < 0 -> itemInfo.offset > startOffset
-                            else -> itemInfo.offsetEnd < endOffset
+                            delta < 0 -> item.offset > startOffset
+                            else -> item.offsetEnd < endOffset
                         }
                     }
-            }?.also { nextItemInfo -> // Is the item info based on drag direction (?)
-                currentIndexOfDraggedItem?.let { currentIndex ->
-                    onMove(currentIndex, nextItemInfo.index)
+            }?.also { item ->
+                currentIndexOfDraggedItem?.let { current ->
+                    onMove.invoke(current, item.index)
                 }
-                currentIndexOfDraggedItem = nextItemInfo.index
+                currentIndexOfDraggedItem = item.index
             }
         }
     }
 
+    fun checkOverscroll(): Float {
+        return initialDraggingElement?.let {
+            val startOffset = it.offset + draggingDistance
+            val endOffset = it.offsetEnd + draggingDistance
+
+            return@let when {
+                draggingDistance > 0 -> {
+                    (endOffset - lazyListState.layoutInfo.viewportEndOffset).takeIf { diff -> diff > 0 }
+
+                }
+
+                draggingDistance < 0 -> {
+                    (startOffset - lazyListState.layoutInfo.viewportStartOffset).takeIf { diff -> diff < 0 }
+                }
+
+                else -> null
+            }
+        } ?: 0f
+    }
+
+    private fun LazyListState.getVisibleItemInfo(itemPosition: Int): LazyListItemInfo? {
+        return this.layoutInfo.visibleItemsInfo.getOrNull(itemPosition - this.firstVisibleItemIndex)
+    }
+
+    private val LazyListItemInfo.offsetEnd: Int
+        get() = this.offset + this.size
 }
 
 @Composable
