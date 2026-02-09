@@ -27,6 +27,7 @@ import com.example.demoproject.presentation.screens.categories.OtherCategoryScre
 import com.example.demoproject.presentation.screens.circularindicator.CircularIndicatorScreen
 import com.example.demoproject.presentation.screens.connectivity.ConnectivityScreen
 import com.example.demoproject.presentation.screens.disclosure.DisclosureDemoScreen
+import com.example.demoproject.presentation.screens.dragndrop.example1.DragAndDropExample1Screen
 import com.example.demoproject.presentation.screens.fadingedge.FadingEdgeScreen
 import com.example.demoproject.presentation.screens.hslcolor.HSLColorPickerScreen
 import com.example.demoproject.presentation.screens.look_ahead_scope.LookAheadScreen
@@ -44,7 +45,7 @@ import com.example.demoproject.presentation.screens.swipedismiss.SwipeToDismissS
 @Composable
 fun MainNavDisplay2() {
     val state = rememberNavigationState(
-        startRoute = Route.Components,
+        startRoute = Route.Animation,
         topLevelKeys = NavigationBarTab.tabs.keys
     )
     val navigator = rememberNavigator(state)
@@ -63,7 +64,7 @@ fun MainNavDisplay2() {
     Scaffold(
         topBar = {
             DemoTopBar(
-                title = title,
+                title = title2,
                 canNavigateUp = !state.isTopLevelRoute,
                 onNavClick = { navigator.goBack() },
                 onLanguageClick = { setIsPresentingChangeLanguage(true) }
@@ -95,6 +96,7 @@ fun MainNavDisplay2() {
                     entry<Route.Components>(
                         metadata = fadeTransitionMetadata()
                     ) {
+                        setTitle(stringResource(R.string.nav_components))
                         ComponentCategoryScreen(
                             onNavigationEvent = { navigator.navigate(it) }
                         )
@@ -102,23 +104,28 @@ fun MainNavDisplay2() {
                     entry<Route.Animation>(
                         metadata = fadeTransitionMetadata()
                     ) {
+                        setTitle(stringResource(R.string.nav_animations))
                         AnimationCategoryScreen(
                             onNavigationEvent = { navigator.navigate(it) }
                         )
                     }
                     entry<Route.Other>(metadata = fadeTransitionMetadata()) {
+                        setTitle(stringResource(R.string.nav_other))
                         OtherCategoryScreen(
                             onNavigationEvent = { navigator.navigate(it) }
                         )
                     }
                     // Components
                     entry<Route.Disclosure> {
+                        setTitle("Disclosure")
                         DisclosureDemoScreen()
                     }
                     entry<Route.StrikeThrough> {
+                        setTitle(stringResource(R.string.main_strike_through))
                         StrikeThroughTextScreen()
                     }
                     entry<Route.CircularIndicator> {
+                        setTitle(stringResource(R.string.main_circular_indicator))
                         CircularIndicatorScreen()
                     }
                     entry<Route.SwipeToDismiss> {
@@ -177,6 +184,10 @@ fun MainNavDisplay2() {
                     entry<Route.ContainerTransform> {
                         setTitle(stringResource(R.string.main_container_transform))
                         ContainerTransformScreen()
+                    }
+                    entry<Route.DragAndDropExample1> {
+                        setTitle("Drag & Drop")
+                        DragAndDropExample1Screen()
                     }
                     // Other
                     entry<Route.Permissions> {

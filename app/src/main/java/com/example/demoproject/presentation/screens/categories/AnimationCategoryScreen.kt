@@ -35,5 +35,9 @@ fun AnimationCategoryScreen(onNavigationEvent: (Route) -> Unit) {
             label = "Look ahead scope",
             onClick = { onNavigationEvent(Route.LookAhead) }
         )
+        RowItem(
+            label = "Drag & Drop",
+            onClick = { onNavigationEvent(Route.DragAndDropExample1) }
+        )
     }
 }
