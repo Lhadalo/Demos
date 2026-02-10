@@ -46,7 +46,7 @@ import com.example.demoproject.presentation.screens.swipedismiss.SwipeToDismissS
 @Composable
 fun MainNavDisplay2() {
     val state = rememberNavigationState(
-        startRoute = Route.Animation,
+        startRoute = Route.Components,
         topLevelKeys = NavigationBarTab.tabs.keys
     )
     val navigator = rememberNavigator(state)

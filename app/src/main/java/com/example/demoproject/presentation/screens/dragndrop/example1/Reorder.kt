@@ -1,13 +1,10 @@
 package com.example.demoproject.presentation.screens.dragndrop.example1
 
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 
@@ -15,7 +12,7 @@ fun <T> Modifier.reorderable(
     state: ReorderState<T>,
     id: Any
 ): Modifier = pointerInput(id) { // Re-initialize if the ID changes to keep state synced
-    detectDragGestures(
+    detectDragGesturesAfterLongPress(
         onDragStart = {
             // Tell the state which item we've picked up using its unique ID
             state.onDragStart(id)
@@ -36,12 +33,12 @@ fun <T> Modifier.reorderable(
 
             // We ask the state for the live index of our id.
             // If the item swapped positions in the previous frame, this index will be up-to-date.
-            val currentIndex = state.draggedIndex ?: return@detectDragGestures
+            val currentIndex = state.draggedIndex ?: return@detectDragGesturesAfterLongPress
             val layoutInfo = state.listState.layoutInfo
 
             // Find the physical layout properties (position, size) of our moving item
             val draggedItem = layoutInfo.visibleItemsInfo.find { it.index == currentIndex }
-                ?: return@detectDragGestures
+                ?: return@detectDragGesturesAfterLongPress
 
             // Calculate center:
             val currentCenter =
@@ -70,36 +67,6 @@ fun <T> Modifier.reorderable(
             }
         }
     )
-}
-
-class ReorderState<T>(
-    private val items: List<T>,
-    private val keySelector: (T) -> Any, // For finding the id/key of the item
-    val onMove: (from: Int, to: Int) -> Unit,
-    val listState: LazyListState
-) {
-    var draggedItemId by mutableStateOf<Any?>(null)
-    var draggedOffset by mutableFloatStateOf(0f)
-
-    // Helper to find where our item is currently located
-    val draggedIndex: Int?
-        get() = draggedItemId?.let { id ->
-            items.indexOfFirst { keySelector(it) == id }
-                .takeIf { it != -1 }
-        }
-
-    fun onDragStart(id: Any) {
-        draggedItemId = id
-    }
-
-    fun onDragEnd() {
-        draggedItemId = null
-        draggedOffset = 0f
-    }
-
-    fun updateDrag(offsetDelta: Float) {
-        draggedOffset += offsetDelta
-    }
 }
 
 @Composable

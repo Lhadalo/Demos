@@ -2,6 +2,7 @@ package com.example.demoproject.presentation.screens.dragndrop.example1
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -18,10 +19,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
@@ -32,50 +35,6 @@ import androidx.compose.ui.zIndex
 import com.example.demoproject.R
 import com.example.demoproject.presentation.theme.DemoProjectTheme
 import com.example.demoproject.presentation.theme.spacing
-import com.example.demoproject.util.AppLogger
-
-data class Fruit(
-    val id: Int,
-    val name: String,
-    val emoji: String
-) {
-    companion object {
-        fun samples(): Array<Fruit> {
-            return arrayOf(
-                Fruit(
-                    id = 0,
-                    name = "Apple",
-                    emoji = "\uD83C\uDF4E"
-                ),
-                Fruit(
-                    id = 1,
-                    name = "Banana",
-                    emoji = "\uD83C\uDF4C"
-                ),
-                Fruit(
-                    id = 2,
-                    name = "Cherry",
-                    emoji = "\uD83C\uDF52"
-                ),
-                Fruit(
-                    id = 3,
-                    name = "Kiwi",
-                    emoji = "\uD83E\uDD5D"
-                ),
-                Fruit(
-                    id = 4,
-                    name = "Strawberry",
-                    emoji = "\uD83C\uDF53"
-                ),
-                Fruit(
-                    id = 5,
-                    name = "Ananas",
-                    emoji = "\uD83C\uDF4D"
-                ),
-            )
-        }
-    }
-}
 
 @Composable
 fun DragAndDropExample1Screen() {
@@ -86,7 +45,6 @@ fun DragAndDropExample1Screen() {
         keySelector = { it.id },
         listState = listState,
         onMove = { from, to ->
-            AppLogger.testHej("[onMove] from=$from to=$to")
             fruits.add(to, fruits.removeAt(from))
         }
     )
@@ -100,7 +58,7 @@ fun DragAndDropExample1Screen() {
         // Need to use the items count since the index is cached otherwise
         items(fruits, key = { it.id }) { fruit ->
             val isDragged = reorderState.draggedItemId == fruit.id
-
+            val scale by animateFloatAsState(targetValue = if (isDragged) 1.05f else 1.0f)
             SimpleFruitItem(
                 fruit = fruit,
                 state = reorderState,
@@ -113,6 +71,7 @@ fun DragAndDropExample1Screen() {
                         )
                     )
                     .zIndex(if (isDragged) 1f else 0f)
+                    .scale(scale = scale)
                     .graphicsLayer {
                         translationY = if (isDragged) reorderState.draggedOffset else 0f
                     }
