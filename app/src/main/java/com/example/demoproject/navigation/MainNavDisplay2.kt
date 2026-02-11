@@ -35,9 +35,11 @@ import com.example.demoproject.presentation.screens.look_ahead_scope.LookAheadSc
 import com.example.demoproject.presentation.screens.look_ahead_scope.versions.BoxPositionAnimScreen
 import com.example.demoproject.presentation.screens.look_ahead_scope.versions.BoxPositionSizeAnimScreen
 import com.example.demoproject.presentation.screens.look_ahead_scope.versions.ContainerTransformScreen
+import com.example.demoproject.presentation.screens.neumorphism.NeumorphismScreen
 import com.example.demoproject.presentation.screens.otp.OtpScreen
 import com.example.demoproject.presentation.screens.permission.PermissionsScreen
 import com.example.demoproject.presentation.screens.pulltorefresh.PullToRefreshScreen
+import com.example.demoproject.presentation.screens.shadow.DropShadowScreen
 import com.example.demoproject.presentation.screens.sharedtransition.example1.SharedTransitionScreen
 import com.example.demoproject.presentation.screens.sharedtransition.example2.SharedTransitionNavHost
 import com.example.demoproject.presentation.screens.strikethrough.StrikeThroughTextScreen
@@ -149,6 +151,10 @@ fun MainNavDisplay2() {
                         setTitle(stringResource(R.string.main_fading_edge))
                         FadingEdgeScreen()
                     }
+                    entry<Route.Neumorphism> {
+                        setTitle("Neumorphism")
+                        NeumorphismScreen()
+                    }
                     // Animations
                     entry<Route.SharedTransition> {
                         setTitle(stringResource(R.string.main_shared_transition))
@@ -193,6 +199,10 @@ fun MainNavDisplay2() {
                     entry<Route.DragAndDropExample2> {
                         setTitle("Drag & Drop")
                         DragAndDropExample2Screen()
+                    }
+                    entry<Route.DropShadow> {
+                        setTitle("Shadow")
+                        DropShadowScreen()
                     }
                     // Other
                     entry<Route.Permissions> {

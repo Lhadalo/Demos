@@ -39,5 +39,9 @@ fun AnimationCategoryScreen(onNavigationEvent: (Route) -> Unit) {
             label = "Drag & Reorder",
             onClick = { onNavigationEvent(Route.DragAndDropExample1) }
         )
+        RowItem(
+            label = "Drop Shadow",
+            onClick = { onNavigationEvent(Route.DropShadow) }
+        )
     }
 }

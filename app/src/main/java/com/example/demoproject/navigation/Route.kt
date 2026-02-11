@@ -79,4 +79,10 @@ sealed interface Route : NavKey {
 
     @Serializable
     data object DragAndDropExample2 : Route
+
+    @Serializable
+    data object DropShadow : Route
+
+    @Serializable
+    data object Neumorphism : Route
 }
